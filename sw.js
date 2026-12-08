@@ -1,5 +1,5 @@
 // AeroSim 3D Service Worker for Offline Caching & PWA Support
-const CACHE_NAME = 'aerosim-3d-v2.4';
+const CACHE_NAME = 'aerosim-3d-v2.5';
 const CORE_ASSETS = [
   './',
   './index.html',
