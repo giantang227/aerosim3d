@@ -1,3 +1,4 @@
+```javascript
 // AeroSim 3D Service Worker for Offline Caching & PWA Support
 const CACHE_NAME = 'aerosim-3d-v2.5';
 const CORE_ASSETS = [
@@ -47,3 +48,4 @@ self.addEventListener('fetch', (event) => {
       .catch(() => caches.match(event.request))
   );
 });
+```
