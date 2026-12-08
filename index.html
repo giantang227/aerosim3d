@@ -136,8 +136,8 @@
         }
 
         #radar-canvas {
-            width: clamp(54px, 11vmin, 86px) !important;
-            height: clamp(54px, 11vmin, 86px) !important;
+            width: clamp(60px, 12.5vmin, 96px) !important;
+            height: clamp(60px, 12.5vmin, 96px) !important;
         }
 
         /* Compact Landscape Phones (Short Viewport Height) */
@@ -240,7 +240,7 @@
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span class="text-[10px] font-extrabold uppercase tracking-widest text-sky-400">AeroSim Tactical Web App</span>
                             <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">
-                                v2.5 • Made by Gemini
+                                v2.6 • Made by Gemini
                             </span>
                             <span id="pwa-status-badge" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                                 <i class="fas fa-save mr-1"></i>DEVICE SAVED
@@ -518,7 +518,7 @@
                 </div>
             </div>
 
-            <!-- Right Action Buttons + Tactical Radar Scope -->
+            <!-- Right Action Buttons + Long-Range Tactical Radar Scope -->
             <div class="flex flex-col items-end gap-1 shrink-0 pointer-events-auto">
                 <div class="flex items-center gap-1">
                     <button id="btn-pause" title="Pause" class="hud-panel w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center text-amber-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
@@ -535,7 +535,7 @@
                     </button>
                 </div>
 
-                <!-- Circular Tactical Radar (1500m Range + Missile Tracking) -->
+                <!-- Circular Long-Range Tactical Radar (3600m Range + Directional Headings + Missile Tracking) -->
                 <div class="hud-panel rounded-full p-0.5 sm:p-1 relative flex items-center justify-center">
                     <canvas id="radar-canvas" class="rounded-full"></canvas>
                 </div>
@@ -638,7 +638,7 @@
         </div>
     </div>
 
-    <!-- Password-Protected Command Admin Panel (Scrollable + 2D/3D Paused Scene Map) -->
+    <!-- Password-Protected Command Admin Panel (Scrollable + 2D/3D Paused Scene Map + Credits/Level Editor + Password-Protected Upgrade Reset) -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-2.5 sm:p-4">
         <div class="hud-panel modal-scroll-area max-w-2xl w-full max-h-[92vh] rounded-3xl p-4 sm:p-6 text-slate-100">
             <div class="flex items-center justify-between border-b border-slate-700/80 pb-3 mb-4">
@@ -668,7 +668,8 @@
 
             <!-- Unlocked Admin Controls -->
             <div id="admin-controls-body" class="hidden space-y-4">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <!-- Match Score, Clock, Combat Credits & Pilot Level Controls -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     <div class="bg-slate-900/90 border border-slate-700/70 rounded-2xl p-2.5">
                         <label class="block text-[10px] font-bold uppercase text-sky-400 mb-1">Blue Kills</label>
                         <input id="admin-blue-score" type="number" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 mono text-sm text-white" />
@@ -685,6 +686,14 @@
                         <label class="block text-[10px] font-bold uppercase text-emerald-300 mb-1">Time Left (s)</label>
                         <input id="admin-time-left" type="number" min="1" max="3600" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 mono text-sm text-white" />
                     </div>
+                    <div class="bg-slate-900/90 border border-amber-400/35 rounded-2xl p-2.5">
+                        <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1"><i class="fas fa-coins mr-1"></i>Credits (CR)</label>
+                        <input id="admin-pilot-credits" type="number" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 mono text-sm text-amber-200" />
+                    </div>
+                    <div class="bg-slate-900/90 border border-sky-400/35 rounded-2xl p-2.5">
+                        <label class="block text-[10px] font-bold uppercase text-sky-300 mb-1"><i class="fas fa-star mr-1"></i>Pilot Level</label>
+                        <input id="admin-pilot-level" type="number" min="1" max="999" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 mono text-sm text-sky-200" />
+                    </div>
                 </div>
 
                 <div class="flex flex-wrap gap-2">
@@ -694,6 +703,27 @@
                     <button id="btn-admin-end-match" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm cursor-pointer">
                         <i class="fas fa-flag-checkered mr-1.5"></i>End Match Now
                     </button>
+                    <button id="btn-admin-reset-upgrades-prompt" class="py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                        <i class="fas fa-undo-alt mr-1.5"></i>Reset Upgrades
+                    </button>
+                </div>
+
+                <!-- Password-Protected Reset Upgrades Confirmation Box -->
+                <div id="admin-reset-upgrades-box" class="hidden bg-rose-950/50 border border-rose-500/40 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-rose-300">
+                            <i class="fas fa-lock mr-1.5"></i>Confirm Upgrade Reset
+                        </span>
+                        <button id="btn-cancel-reset-upgrades" class="text-xs text-slate-400 hover:text-white cursor-pointer">Cancel</button>
+                    </div>
+                    <p class="text-[11px] text-slate-300">Re-enter command passcode to wipe all owned and equipped upgrades on this device:</p>
+                    <div class="flex gap-2">
+                        <input id="admin-reset-upg-pass" type="password" autocomplete="off" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 mono text-xs text-white focus:outline-none focus:border-rose-400" />
+                        <button id="btn-confirm-reset-upgrades" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer">
+                            Wipe Upgrades
+                        </button>
+                    </div>
+                    <div id="admin-reset-upg-status" class="text-xs font-bold hidden"></div>
                 </div>
 
                 <!-- Paused Battlefield 2D / 3D Tactical Map -->
@@ -835,6 +865,7 @@
         const ADMIN_PASSCODE = 'EAGLE-OPS-99';
         const DEFAULT_MATCH_DURATION = 300;
         const WORLD_BORDER_RADIUS = 4200;
+        const RADAR_MAX_RANGE = 3600;
         const BLUE_BASE_POS = new THREE.Vector3(0, 120, 1950);
         const RED_BASE_POS  = new THREE.Vector3(0, 120, -1950);
 
@@ -843,42 +874,42 @@
                 id: 'afterburner_mk2',
                 name: 'F100-PW-229 Engines',
                 desc: '+14% Top Airspeed & Climb Thrust',
-                cost: 300,
+                cost: 950,
                 icon: 'fa-fire'
             },
             {
                 id: 'titanium_airframe',
                 name: 'Titanium Armor Plating',
                 desc: '+40 Max Hull HP (140 HP)',
-                cost: 350,
+                cost: 1150,
                 icon: 'fa-shield-alt'
             },
             {
                 id: 'dual_pylon_rack',
                 name: 'Dual AIM-9X Pylons',
                 desc: '+2 Missile Capacity & Faster Reload',
-                cost: 450,
+                cost: 1650,
                 icon: 'fa-rocket'
             },
             {
                 id: 'vulcan_autoloader',
                 name: 'M61A2 High-Cycle Drum',
                 desc: '+30% Vulcan Fire Rate & Bolt Velocity',
-                cost: 400,
+                cost: 1400,
                 icon: 'fa-crosshairs'
             },
             {
                 id: 'fly_by_wire_plus',
                 name: 'Digital FBW Actuators',
                 desc: '+22% Pitch & Roll Agility',
-                cost: 320,
+                cost: 1050,
                 icon: 'fa-compass'
             },
             {
                 id: 'nanite_repair',
                 name: 'Auto-Repair Avionics',
                 desc: '2x Faster Hull Regeneration',
-                cost: 380,
+                cost: 1300,
                 icon: 'fa-wrench'
             }
         ];
@@ -915,7 +946,6 @@
             isTouchDevice: ('ontouchstart' in window) || (navigator.maxTouchPoints > 0),
             lastTouchTimestamp: 0,
 
-            // Persistent Career, Permanent Level/XP, Credits & Purchased/Equipped Upgrades
             career: {
                 level: 1,
                 xp: 0,
@@ -1016,7 +1046,6 @@
             SIM_STATE.roundCreditsEarned += creditsGain;
             SIM_STATE.roundXpEarned += xpGain;
 
-            // Permanent level-up loop (levels can NEVER decrease)
             let needed = getXpRequiredForLevel(SIM_STATE.career.level);
             while (SIM_STATE.career.xp >= needed) {
                 SIM_STATE.career.xp -= needed;
@@ -1038,8 +1067,8 @@
             const rankTitle = ranks[Math.min(ranks.length - 1, Math.floor((c.level - 1) / 2))];
 
             document.getElementById('header-pilot-level').textContent = c.level;
-            document.getElementById('header-pilot-credits').textContent = c.credits;
-            document.getElementById('hangar-credits-display').textContent = c.credits;
+            document.getElementById('header-pilot-credits').textContent = c.credits.toLocaleString();
+            document.getElementById('hangar-credits-display').textContent = c.credits.toLocaleString();
 
             document.getElementById('hub-level-num').textContent = c.level;
             document.getElementById('hub-pilot-rank').textContent = rankTitle;
@@ -1066,7 +1095,6 @@
                 `).join('');
             }
 
-            // Render Hangar Upgrades Shop (Buy / Equip / Remove)
             const shopGrid = document.getElementById('upgrades-shop-grid');
             shopGrid.innerHTML = UPGRADE_CATALOG.map(upg => {
                 const owned = c.ownedUpgrades.includes(upg.id);
@@ -1081,7 +1109,7 @@
                                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
                                 : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
                         }">
-                            <i class="fas fa-shopping-cart mr-1"></i>Buy (${upg.cost} CR)
+                            <i class="fas fa-shopping-cart mr-1"></i>Buy (${upg.cost.toLocaleString()} CR)
                         </button>
                     `;
                 } else if (equipped) {
@@ -1144,9 +1172,9 @@
 
         function applyEquippedUpgradesToStats() {
             SIM_STATE.maxHp = hasEquippedUpgrade('titanium_airframe') ? 140 : 100;
-            SIM_STATE.hp = SIM_STATE.maxHp;
+            SIM_STATE.hp = Math.min(SIM_STATE.maxHp, SIM_STATE.hp || SIM_STATE.maxHp);
             SIM_STATE.maxMissiles = hasEquippedUpgrade('dual_pylon_rack') ? 8 : 6;
-            SIM_STATE.missilesRemaining = SIM_STATE.maxMissiles;
+            SIM_STATE.missilesRemaining = Math.min(SIM_STATE.maxMissiles, SIM_STATE.missilesRemaining);
         }
 
         const keysPressed = {};
@@ -1783,7 +1811,7 @@
                 if (!jet.alive || jet.isBlue) continue;
                 const toJet = new THREE.Vector3().subVectors(jet.position, SIM_STATE.position);
                 const dist = toJet.length();
-                if (dist > 2200) continue;
+                if (dist > 2400) continue;
                 toJet.normalize();
                 const dot = forward.dot(toJet);
                 if (dot > bestScore) {
@@ -2245,7 +2273,6 @@
             SIM_STATE.career.sorties++;
             if (didWin) {
                 SIM_STATE.career.wins++;
-                // Victory Bonus Credits & XP
                 SIM_STATE.career.credits += 250;
                 SIM_STATE.career.xp += 150;
                 SIM_STATE.roundCreditsEarned += 250;
@@ -2386,12 +2413,12 @@
         }
 
         // ==========================================
-        // 7. TACTICAL HUD & 1500m RADAR SCOPE
+        // 7. ENHANCED LONG-RANGE TACTICAL RADAR SCOPE (3600m)
         // ==========================================
         const radarCanvas = document.getElementById('radar-canvas');
         const radarCtx = radarCanvas.getContext('2d');
-        radarCanvas.width = 156;
-        radarCanvas.height = 156;
+        radarCanvas.width = 180;
+        radarCanvas.height = 180;
         let radarSweepAngle = 0;
 
         function updateRadar(dt) {
@@ -2400,24 +2427,32 @@
             const cx = w / 2;
             const cy = h / 2;
             const maxR = cx - 6;
-            const radarRange = 1500;
+            const radarRange = RADAR_MAX_RANGE;
 
             radarCtx.clearRect(0, 0, w, h);
 
-            radarCtx.fillStyle = 'rgba(7, 15, 28, 0.9)';
+            radarCtx.fillStyle = 'rgba(6, 13, 25, 0.92)';
             radarCtx.beginPath();
             radarCtx.arc(cx, cy, maxR, 0, Math.PI * 2);
             radarCtx.fill();
 
-            radarCtx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
-            radarCtx.lineWidth = 1;
+            radarCtx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+            radarCtx.lineWidth = 1.1;
             [0.33, 0.66, 1].forEach(f => {
                 radarCtx.beginPath();
                 radarCtx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
                 radarCtx.stroke();
             });
 
-            radarCtx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+            radarCtx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+            radarCtx.beginPath();
+            radarCtx.moveTo(cx - maxR, cy);
+            radarCtx.lineTo(cx + maxR, cy);
+            radarCtx.moveTo(cx, cy - maxR);
+            radarCtx.lineTo(cx, cy + maxR);
+            radarCtx.stroke();
+
+            radarCtx.fillStyle = 'rgba(56, 189, 248, 0.13)';
             radarCtx.beginPath();
             radarCtx.moveTo(cx, cy);
             radarCtx.arc(cx, cy, maxR, -Math.PI / 2 - 0.45, -Math.PI / 2 + 0.45);
@@ -2425,8 +2460,8 @@
             radarCtx.fill();
 
             radarSweepAngle = (radarSweepAngle + dt * 3.2) % (Math.PI * 2);
-            radarCtx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
-            radarCtx.lineWidth = 1.5;
+            radarCtx.strokeStyle = 'rgba(52, 211, 153, 0.72)';
+            radarCtx.lineWidth = 1.6;
             radarCtx.beginPath();
             radarCtx.moveTo(cx, cy);
             radarCtx.lineTo(cx + Math.cos(radarSweepAngle) * maxR, cy + Math.sin(radarSweepAngle) * maxR);
@@ -2437,51 +2472,71 @@
             const cosH = Math.cos(-heading);
             const sinH = Math.sin(-heading);
 
-            function worldToRadar(pos) {
+            function worldToRadar(pos, clampEdge = false) {
                 const dx = pos.x - SIM_STATE.position.x;
                 const dz = pos.z - SIM_STATE.position.z;
                 const dist = Math.hypot(dx, dz);
-                if (dist > radarRange) return null;
-                const rx = (dx * cosH - dz * sinH) / radarRange * maxR;
-                const rz = (dx * sinH + dz * cosH) / radarRange * maxR;
-                return { x: cx + rx, y: cy + rz };
+                if (dist > radarRange && !clampEdge) return null;
+                const effectiveDist = Math.min(dist, radarRange);
+                const scaleFactor = dist > 0 ? (effectiveDist / dist) : 1;
+                const rx = ((dx * scaleFactor) * cosH - (dz * scaleFactor) * sinH) / radarRange * maxR;
+                const rz = ((dx * scaleFactor) * sinH + (dz * scaleFactor) * cosH) / radarRange * maxR;
+                return { x: cx + rx, y: cy + rz, clamped: dist > radarRange };
             }
 
             for (const jet of aiJets) {
                 if (!jet.alive) continue;
-                const pt = worldToRadar(jet.position);
+                const pt = worldToRadar(jet.position, true);
                 if (!pt) continue;
+
+                const jFwd = new THREE.Vector3(0, 0, -1).applyQuaternion(jet.quaternion);
+                const jHeading = Math.atan2(jFwd.x, -jFwd.z) - heading;
+
+                radarCtx.save();
+                radarCtx.translate(pt.x, pt.y);
+                radarCtx.rotate(jHeading);
                 radarCtx.fillStyle = jet.isBlue ? '#38bdf8' : '#f43f5e';
+                radarCtx.globalAlpha = pt.clamped ? 0.65 : 1.0;
                 radarCtx.beginPath();
-                radarCtx.arc(pt.x, pt.y, 3.6, 0, Math.PI * 2);
+                radarCtx.moveTo(0, -5.5);
+                radarCtx.lineTo(4.2, 4.5);
+                radarCtx.lineTo(0, 2.5);
+                radarCtx.lineTo(-4.2, 4.5);
+                radarCtx.closePath();
                 radarCtx.fill();
+                radarCtx.restore();
             }
 
             for (const m of missiles) {
-                const pt = worldToRadar(m.position);
+                const pt = worldToRadar(m.position, false);
                 if (!pt) continue;
                 if (m.team === 'red') {
                     radarCtx.fillStyle = '#fb923c';
                     radarCtx.beginPath();
-                    radarCtx.moveTo(pt.x, pt.y - 4.5);
-                    radarCtx.lineTo(pt.x + 4.5, pt.y);
-                    radarCtx.lineTo(pt.x, pt.y + 4.5);
-                    radarCtx.lineTo(pt.x - 4.5, pt.y);
+                    radarCtx.moveTo(pt.x, pt.y - 5);
+                    radarCtx.lineTo(pt.x + 5, pt.y);
+                    radarCtx.lineTo(pt.x, pt.y + 5);
+                    radarCtx.lineTo(pt.x - 5, pt.y);
                     radarCtx.closePath();
                     radarCtx.fill();
                 } else {
                     radarCtx.fillStyle = '#67e8f9';
                     radarCtx.beginPath();
-                    radarCtx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
+                    radarCtx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2);
                     radarCtx.fill();
                 }
             }
 
+            radarCtx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+            radarCtx.font = 'bold 9px JetBrains Mono, monospace';
+            radarCtx.textAlign = 'center';
+            radarCtx.fillText('3.6K', cx, h - 10);
+
             radarCtx.fillStyle = '#f8fafc';
             radarCtx.beginPath();
-            radarCtx.moveTo(cx, cy - 5);
-            radarCtx.lineTo(cx + 4, cy + 4);
-            radarCtx.lineTo(cx - 4, cy + 4);
+            radarCtx.moveTo(cx, cy - 6);
+            radarCtx.lineTo(cx + 4.5, cy + 4.5);
+            radarCtx.lineTo(cx - 4.5, cy + 4.5);
             radarCtx.closePath();
             radarCtx.fill();
         }
@@ -2894,6 +2949,8 @@
             SIM_STATE.roundCreditsEarned = 0;
             SIM_STATE.roundXpEarned = 0;
             applyEquippedUpgradesToStats();
+            SIM_STATE.hp = SIM_STATE.maxHp;
+            SIM_STATE.missilesRemaining = SIM_STATE.maxMissiles;
             SIM_STATE.throttle = 1.0;
             SIM_STATE.speed = 350;
             SIM_STATE.aimInput = { x: 0, y: 0 };
@@ -2987,7 +3044,7 @@
         document.getElementById('btn-skip-cinematic').addEventListener('click', showFinalScoreboard);
 
         // ==========================================
-        // 11. ADMIN PANEL LOGIC + 2D/3D PAUSED SCENE MAP
+        // 11. ADMIN PANEL LOGIC + 2D/3D PAUSED SCENE MAP + CREDITS/LEVEL/UPGRADE CONTROLS
         // ==========================================
         const adminModal = document.getElementById('admin-modal');
         const adminMapCanvas = document.getElementById('admin-map-canvas');
@@ -3002,6 +3059,7 @@
             SIM_STATE.paused = true;
             document.getElementById('pause-modal').classList.add('hidden');
             document.getElementById('pause-modal').classList.remove('flex');
+            document.getElementById('admin-reset-upgrades-box').classList.add('hidden');
 
             adminModal.classList.remove('hidden');
             adminModal.classList.add('flex');
@@ -3022,6 +3080,7 @@
         function closeAdminModal() {
             adminModal.classList.add('hidden');
             adminModal.classList.remove('flex');
+            document.getElementById('admin-reset-upgrades-box').classList.add('hidden');
         }
 
         function syncAdminFields() {
@@ -3029,6 +3088,8 @@
             document.getElementById('admin-red-score').value = SIM_STATE.redScore;
             document.getElementById('admin-time-limit').value = Math.round(SIM_STATE.matchDuration);
             document.getElementById('admin-time-left').value = Math.max(1, Math.round(SIM_STATE.matchTimeRemaining));
+            document.getElementById('admin-pilot-credits').value = Math.round(SIM_STATE.career.credits);
+            document.getElementById('admin-pilot-level').value = Math.max(1, Math.round(SIM_STATE.career.level));
 
             const tbody = document.getElementById('admin-telemetry-tbody');
             tbody.innerHTML = '';
@@ -3249,6 +3310,43 @@
             }
         });
 
+        // Password-Protected Reset Upgrades Handlers
+        document.getElementById('btn-admin-reset-upgrades-prompt').addEventListener('click', () => {
+            const box = document.getElementById('admin-reset-upgrades-box');
+            const statusEl = document.getElementById('admin-reset-upg-status');
+            document.getElementById('admin-reset-upg-pass').value = '';
+            statusEl.classList.add('hidden');
+            box.classList.remove('hidden');
+        });
+
+        document.getElementById('btn-cancel-reset-upgrades').addEventListener('click', () => {
+            document.getElementById('admin-reset-upgrades-box').classList.add('hidden');
+        });
+
+        document.getElementById('btn-confirm-reset-upgrades').addEventListener('click', () => {
+            const passInput = document.getElementById('admin-reset-upg-pass').value.trim();
+            const statusEl = document.getElementById('admin-reset-upg-status');
+
+            if (passInput !== ADMIN_PASSCODE) {
+                statusEl.textContent = 'Invalid Passcode — Upgrade Reset Denied';
+                statusEl.className = 'text-xs font-bold text-rose-400';
+                statusEl.classList.remove('hidden');
+                return;
+            }
+
+            SIM_STATE.career.ownedUpgrades = [];
+            SIM_STATE.career.equippedUpgrades = [];
+            applyEquippedUpgradesToStats();
+            saveProfileToDevice();
+            refreshCareerAndShopUI();
+            syncAdminFields();
+
+            statusEl.textContent = 'All aircraft upgrades reset on this device.';
+            statusEl.className = 'text-xs font-bold text-emerald-400';
+            statusEl.classList.remove('hidden');
+            playToneSFX(300, 140, 0.25, 'sawtooth', 0.1);
+        });
+
         document.getElementById('btn-toggle-admin-map').addEventListener('click', () => {
             adminMapIs3D = !adminMapIs3D;
             const btn = document.getElementById('btn-toggle-admin-map');
@@ -3264,16 +3362,25 @@
         });
 
         document.getElementById('btn-admin-apply').addEventListener('click', () => {
-            const bScore = parseInt(document.getElementById('admin-blue-score').value, 10);
-            const rScore = parseInt(document.getElementById('admin-red-score').value, 10);
-            const tLimit = parseInt(document.getElementById('admin-time-limit').value, 10);
-            const tLeft  = parseInt(document.getElementById('admin-time-left').value, 10);
+            const bScore  = parseInt(document.getElementById('admin-blue-score').value, 10);
+            const rScore  = parseInt(document.getElementById('admin-red-score').value, 10);
+            const tLimit  = parseInt(document.getElementById('admin-time-limit').value, 10);
+            const tLeft   = parseInt(document.getElementById('admin-time-left').value, 10);
+            const credits = parseInt(document.getElementById('admin-pilot-credits').value, 10);
+            const level   = parseInt(document.getElementById('admin-pilot-level').value, 10);
 
             if (!isNaN(bScore) && bScore >= 0) SIM_STATE.blueScore = bScore;
             if (!isNaN(rScore) && rScore >= 0) SIM_STATE.redScore = rScore;
             if (!isNaN(tLimit) && tLimit >= 30) SIM_STATE.matchDuration = tLimit;
             if (!isNaN(tLeft) && tLeft >= 1) SIM_STATE.matchTimeRemaining = Math.min(SIM_STATE.matchDuration, tLeft);
+            if (!isNaN(credits) && credits >= 0) SIM_STATE.career.credits = credits;
+            if (!isNaN(level) && level >= 1) {
+                SIM_STATE.career.level = level;
+                SIM_STATE.career.xp = 0;
+            }
 
+            saveProfileToDevice();
+            refreshCareerAndShopUI();
             updateHUD(0.016);
             setPaused(false);
         });
@@ -3337,6 +3444,8 @@
             applyPlayerLivery(SIM_STATE.selectedLivery);
             syncLiveryButtonsUI();
             applyEquippedUpgradesToStats();
+            SIM_STATE.hp = SIM_STATE.maxHp;
+            SIM_STATE.missilesRemaining = SIM_STATE.maxMissiles;
 
             const sensPct = Math.round(SIM_STATE.controlSensitivity * 100);
             document.getElementById('settings-sens-slider').value = sensPct;
@@ -3355,6 +3464,4 @@
         };
     </script>
 </body>
-</html>ml>
-```>
-```
+</html>
