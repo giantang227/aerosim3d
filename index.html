@@ -7,8 +7,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AeroSim 3D">
-    <link id="pwa-manifest-link" rel="manifest" href="manifest.json">
-    <link id="pwa-icon-link" rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="apple-touch-icon" href="icon.svg">
     <title>AeroSim 3D — F-15 Tactical Flight Web App</title>
     <!-- Tailwind CSS -->
@@ -136,8 +136,8 @@
         }
 
         #radar-canvas {
-            width: clamp(60px, 12.5vmin, 96px) !important;
-            height: clamp(60px, 12.5vmin, 96px) !important;
+            width: clamp(64px, 13vmin, 98px) !important;
+            height: clamp(64px, 13vmin, 98px) !important;
         }
 
         /* Compact Landscape Phones (Short Viewport Height) */
@@ -240,7 +240,7 @@
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span class="text-[10px] font-extrabold uppercase tracking-widest text-sky-400">AeroSim Tactical Web App</span>
                             <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">
-                                v2.6 • Made by Gemini
+                                v2.7 • Made by Gemini
                             </span>
                             <span id="pwa-status-badge" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                                 <i class="fas fa-save mr-1"></i>DEVICE SAVED
@@ -250,16 +250,17 @@
                     </div>
                 </div>
 
-                <!-- Pilot Wallet, Level Pill & App Actions -->
+                <!-- Pilot Wallet, Level & Install/Fullscreen Buttons -->
                 <div class="flex items-center gap-1.5">
-                    <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/95 border border-sky-500/40 text-xs font-extrabold mono text-sky-300" title="Permanent Pilot Level">
-                        LVL <span id="header-pilot-level">1</span>
+                    <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/95 border border-amber-400/40 text-amber-300 mono text-xs font-extrabold flex items-center gap-1.5">
+                        <i class="fas fa-coins"></i>
+                        <span id="header-credits">0</span> CR
                     </div>
-                    <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/95 border border-amber-400/40 text-xs font-extrabold mono text-amber-300" title="Combat Credits">
-                        <i class="fas fa-coins mr-1"></i><span id="header-pilot-credits">0</span>
+                    <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/95 border border-sky-400/40 text-sky-300 mono text-xs font-extrabold">
+                        LVL <span id="header-level">1</span>
                     </div>
                     <button id="btn-install-pwa" class="hidden px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-bold text-xs transition cursor-pointer">
-                        <i class="fas fa-download mr-1.5"></i>Install
+                        <i class="fas fa-download mr-1"></i>Install
                     </button>
                     <button id="btn-toggle-fullscreen" title="Toggle Fullscreen" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/70 text-slate-200 text-xs font-semibold transition cursor-pointer">
                         <i class="fas fa-expand"></i>
@@ -290,15 +291,15 @@
                         <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Active Operation</div>
                         <div class="text-sm sm:text-base font-extrabold text-white">4v4 Alpine Archipelago Air Superiority</div>
                         <p class="text-xs text-slate-300 mt-0.5">
-                            Earn <span class="text-amber-300 font-semibold">+150 Credits</span> & <span class="text-sky-300 font-semibold">+100 XP</span> per kill. Progress saves automatically to this device.
+                            Earn <span class="text-amber-300 font-bold">+150 CR</span> & <span class="text-sky-300 font-bold">+100 XP</span> per kill, plus <span class="text-emerald-300 font-bold">+250 CR</span> for victory.
                         </p>
                     </div>
-                    <div class="shrink-0 bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-center min-w-[130px]">
-                        <div class="text-[9px] font-bold uppercase text-amber-300">LVL <span id="hub-level-num">1</span> • <span id="hub-pilot-rank">CADET</span></div>
-                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1.5">
-                            <div id="hub-xp-bar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+                    <div class="shrink-0 bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-center">
+                        <div class="text-[9px] font-bold uppercase text-amber-300">Pilot Rank</div>
+                        <div id="hub-pilot-rank" class="mono text-xs sm:text-sm font-extrabold text-white">LVL 1 • CADET</div>
+                        <div class="w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1 mx-auto">
+                            <div id="hub-xp-bar" class="h-full bg-sky-400 transition-all" style="width: 0%"></div>
                         </div>
-                        <div class="mono text-[9px] text-slate-400 mt-1"><span id="hub-xp-text">0 / 300 XP</span></div>
                     </div>
                 </div>
 
@@ -340,16 +341,16 @@
                 </button>
             </div>
 
-            <!-- TAB 2: HANGAR, AIRCRAFT UPGRADES & LIVERY CUSTOMIZATION -->
+            <!-- TAB 2: HANGAR, MULTI-LEVEL UPGRADES & LIVERY -->
             <div id="tab-hangar" class="app-tab-panel hidden space-y-4">
-                <!-- Aircraft Performance Upgrades Shop (Buy, Equip & Unequip) -->
-                <div class="bg-slate-900/85 border border-amber-400/30 rounded-2xl p-3.5">
+                <!-- Aircraft Multi-Level Upgrades Shop -->
+                <div class="bg-slate-900/80 border border-amber-400/30 rounded-2xl p-3.5">
                     <div class="flex items-center justify-between mb-2">
                         <div>
                             <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                                <i class="fas fa-microchip mr-1.5"></i>F-15 Performance Upgrades
+                                <i class="fas fa-microchip mr-1.5"></i>F-15 Multi-Level Upgrades
                             </div>
-                            <div class="text-[11px] text-slate-400">Purchase with Combat Credits. Equip or remove anytime.</div>
+                            <div class="text-[11px] text-slate-400">Upgrade up to Lvl 5. Prices scale up with each upgrade purchased.</div>
                         </div>
                         <div class="px-2.5 py-1 rounded-xl bg-slate-950 border border-amber-400/40 mono text-xs font-extrabold text-amber-300">
                             <i class="fas fa-coins mr-1"></i><span id="hangar-credits-display">0</span> CR
@@ -389,33 +390,46 @@
                 </div>
             </div>
 
-            <!-- TAB 3: PILOT CAREER LOG & STATS (LOCALLY STORED) -->
+            <!-- TAB 3: PILOT CAREER LOG & STATS (LOCAL STORAGE PERSISTED) -->
             <div id="tab-career" class="app-tab-panel hidden space-y-4">
+                <div class="bg-slate-900/90 border border-sky-500/30 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase text-sky-400">Permanent Pilot Standing</div>
+                        <div id="career-level-title" class="text-base font-extrabold text-white">Level 1 — Flight Cadet</div>
+                    </div>
+                    <div class="sm:text-right">
+                        <div class="mono text-xs text-slate-300">XP: <span id="career-xp-text" class="font-bold text-sky-300">0 / 200</span></div>
+                        <div class="w-40 h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+                            <div id="career-xp-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
-                        <div class="text-[10px] font-bold uppercase text-sky-400">Pilot Level</div>
-                        <div id="stat-level" class="mono text-xl font-extrabold text-sky-300 mt-0.5">1</div>
-                    </div>
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
-                        <div class="text-[10px] font-bold uppercase text-amber-300">Confirmed Kills</div>
-                        <div id="stat-kills" class="mono text-xl font-extrabold text-amber-300 mt-0.5">0</div>
+                        <div class="text-[10px] font-bold uppercase text-sky-400">Sorties Flown</div>
+                        <div id="stat-sorties" class="mono text-xl font-extrabold text-white mt-0.5">0</div>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
                         <div class="text-[10px] font-bold uppercase text-emerald-400">Squadron Wins</div>
                         <div id="stat-wins" class="mono text-xl font-extrabold text-emerald-400 mt-0.5">0</div>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
-                        <div class="text-[10px] font-bold uppercase text-slate-300">Sorties Flown</div>
-                        <div id="stat-sorties" class="mono text-xl font-extrabold text-white mt-0.5">0</div>
+                        <div class="text-[10px] font-bold uppercase text-amber-300">Confirmed Kills</div>
+                        <div id="stat-kills" class="mono text-xl font-extrabold text-amber-300 mt-0.5">0</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
+                        <div class="text-[10px] font-bold uppercase text-rose-400">Best Round</div>
+                        <div id="stat-best-kills" class="mono text-xl font-extrabold text-rose-400 mt-0.5">0</div>
                     </div>
                 </div>
 
                 <div class="bg-slate-900/80 border border-slate-700/70 rounded-2xl p-3.5">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Saved Flight Log (On Device)</span>
-                        <span class="mono text-[10px] text-slate-400">Best Round: <strong id="stat-best-kills" class="text-rose-400">0</strong> Kills</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Saved Sortie Log</span>
+                        <span class="text-[10px] text-emerald-400 font-semibold"><i class="fas fa-check-circle mr-1"></i>Saved Locally on Device</span>
                     </div>
-                    <div id="career-history-list" class="space-y-1.5 text-xs text-slate-300 max-h-48 overflow-y-auto pr-1">
+                    <div id="career-history-list" class="space-y-1.5 text-xs text-slate-300">
                         <div class="text-slate-400 italic">No combat sorties completed yet. Launch a 4v4 match to log flight records.</div>
                     </div>
                 </div>
@@ -518,7 +532,7 @@
                 </div>
             </div>
 
-            <!-- Right Action Buttons + Long-Range Tactical Radar Scope -->
+            <!-- Right Action Buttons + Long-Range 3600m Tactical Radar Scope -->
             <div class="flex flex-col items-end gap-1 shrink-0 pointer-events-auto">
                 <div class="flex items-center gap-1">
                     <button id="btn-pause" title="Pause" class="hud-panel w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center text-amber-300 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
@@ -535,7 +549,7 @@
                     </button>
                 </div>
 
-                <!-- Circular Long-Range Tactical Radar (3600m Range + Directional Headings + Missile Tracking) -->
+                <!-- Circular Long-Range Tactical Radar (3600m Range + Directional Chevrons) -->
                 <div class="hud-panel rounded-full p-0.5 sm:p-1 relative flex items-center justify-center">
                     <canvas id="radar-canvas" class="rounded-full"></canvas>
                 </div>
@@ -545,7 +559,7 @@
         <!-- Center Gun Reticle & IR Target Lock Diamond -->
         <div id="center-reticle" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center">
             <div class="w-10 h-10 rounded-full border border-sky-400/55 flex items-center justify-center">
-                <div class="w-1.5 h-1.5 rounded-full bg-sky-300"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-rose-400"></div>
             </div>
         </div>
 
@@ -638,7 +652,7 @@
         </div>
     </div>
 
-    <!-- Password-Protected Command Admin Panel (Scrollable + 2D/3D Paused Scene Map + Credits/Level Editor + Password-Protected Upgrade Reset) -->
+    <!-- Password-Protected Command Admin Panel -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-2.5 sm:p-4">
         <div class="hud-panel modal-scroll-area max-w-2xl w-full max-h-[92vh] rounded-3xl p-4 sm:p-6 text-slate-100">
             <div class="flex items-center justify-between border-b border-slate-700/80 pb-3 mb-4">
@@ -668,7 +682,6 @@
 
             <!-- Unlocked Admin Controls -->
             <div id="admin-controls-body" class="hidden space-y-4">
-                <!-- Match Score, Clock, Combat Credits & Pilot Level Controls -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     <div class="bg-slate-900/90 border border-slate-700/70 rounded-2xl p-2.5">
                         <label class="block text-[10px] font-bold uppercase text-sky-400 mb-1">Blue Kills</label>
@@ -686,13 +699,13 @@
                         <label class="block text-[10px] font-bold uppercase text-emerald-300 mb-1">Time Left (s)</label>
                         <input id="admin-time-left" type="number" min="1" max="3600" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 mono text-sm text-white" />
                     </div>
-                    <div class="bg-slate-900/90 border border-amber-400/35 rounded-2xl p-2.5">
-                        <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1"><i class="fas fa-coins mr-1"></i>Credits (CR)</label>
-                        <input id="admin-pilot-credits" type="number" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 mono text-sm text-amber-200" />
+                    <div class="bg-slate-900/90 border border-amber-400/40 rounded-2xl p-2.5">
+                        <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1">Credits (CR)</label>
+                        <input id="admin-credits" type="number" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-amber-500/50 mono text-sm text-amber-200" />
                     </div>
-                    <div class="bg-slate-900/90 border border-sky-400/35 rounded-2xl p-2.5">
-                        <label class="block text-[10px] font-bold uppercase text-sky-300 mb-1"><i class="fas fa-star mr-1"></i>Pilot Level</label>
-                        <input id="admin-pilot-level" type="number" min="1" max="999" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 mono text-sm text-sky-200" />
+                    <div class="bg-slate-900/90 border border-sky-400/40 rounded-2xl p-2.5">
+                        <label class="block text-[10px] font-bold uppercase text-sky-300 mb-1">Pilot Level</label>
+                        <input id="admin-level" type="number" min="1" max="999" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-sky-500/50 mono text-sm text-sky-200" />
                     </div>
                 </div>
 
@@ -703,27 +716,23 @@
                     <button id="btn-admin-end-match" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm cursor-pointer">
                         <i class="fas fa-flag-checkered mr-1.5"></i>End Match Now
                     </button>
-                    <button id="btn-admin-reset-upgrades-prompt" class="py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm cursor-pointer">
-                        <i class="fas fa-undo-alt mr-1.5"></i>Reset Upgrades
-                    </button>
                 </div>
 
-                <!-- Password-Protected Reset Upgrades Confirmation Box -->
-                <div id="admin-reset-upgrades-box" class="hidden bg-rose-950/50 border border-rose-500/40 rounded-2xl p-3.5 space-y-2.5">
+                <!-- Password-Protected Aircraft Upgrade Reset -->
+                <div class="bg-rose-950/35 border border-rose-500/40 rounded-2xl p-3 space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-rose-300">
-                            <i class="fas fa-lock mr-1.5"></i>Confirm Upgrade Reset
+                            <i class="fas fa-exclamation-circle mr-1.5"></i>Reset Aircraft Upgrades
                         </span>
-                        <button id="btn-cancel-reset-upgrades" class="text-xs text-slate-400 hover:text-white cursor-pointer">Cancel</button>
+                        <span class="text-[10px] text-slate-400">Requires Passcode Verification</span>
                     </div>
-                    <p class="text-[11px] text-slate-300">Re-enter command passcode to wipe all owned and equipped upgrades on this device:</p>
-                    <div class="flex gap-2">
-                        <input id="admin-reset-upg-pass" type="password" autocomplete="off" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 mono text-xs text-white focus:outline-none focus:border-rose-400" />
-                        <button id="btn-confirm-reset-upgrades" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer">
-                            Wipe Upgrades
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="admin-reset-upg-pass" type="password" autocomplete="off" placeholder="Enter Command Passcode" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 mono text-xs text-white focus:outline-none focus:border-rose-400" />
+                        <button id="btn-confirm-reset-upgrades" class="py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer shrink-0">
+                            <i class="fas fa-trash-restore mr-1.5"></i>Reset Upgrades
                         </button>
                     </div>
-                    <div id="admin-reset-upg-status" class="text-xs font-bold hidden"></div>
+                    <div id="admin-reset-upg-status" class="text-xs font-semibold hidden"></div>
                 </div>
 
                 <!-- Paused Battlefield 2D / 3D Tactical Map -->
@@ -790,10 +799,15 @@
             </div>
 
             <!-- Sortie Rewards Summary -->
-            <div class="flex items-center justify-around bg-slate-950/90 border border-amber-400/30 rounded-2xl p-2.5 mb-5 text-xs mono font-bold">
-                <span class="text-amber-300"><i class="fas fa-coins mr-1"></i>+<span id="final-credits-earned">0</span> CR</span>
-                <span class="text-sky-300"><i class="fas fa-star mr-1"></i>+<span id="final-xp-earned">0</span> XP</span>
-                <span class="text-emerald-300">LVL <span id="final-level-display">1</span></span>
+            <div class="grid grid-cols-2 gap-2.5 bg-slate-950/90 border border-amber-400/30 rounded-2xl p-3 mb-5 text-xs">
+                <div>
+                    <div class="text-[10px] font-bold uppercase text-amber-300">CREDITS EARNED</div>
+                    <div id="final-credits-earned" class="mono text-lg font-extrabold text-amber-300">+0 CR</div>
+                </div>
+                <div>
+                    <div class="text-[10px] font-bold uppercase text-sky-300">PILOT LEVEL</div>
+                    <div id="final-pilot-level" class="mono text-lg font-extrabold text-sky-300">LVL 1</div>
+                </div>
             </div>
 
             <div class="flex flex-col gap-2.5">
@@ -809,39 +823,11 @@
 
     <script>
         // ==========================================
-        // 0. SAFE PWA MANIFEST & SERVICE WORKER SETUP
+        // 0. SERVICE WORKER & INSTALL PROMPT REGISTRATION
         // ==========================================
-        (function setupPWA() {
-            const isOnlineSandbox = location.hostname.includes('onecompiler') || location.protocol === 'about:' || location.protocol === 'blob:';
-            if (isOnlineSandbox) {
-                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b1320"/><path d="M256 78 L272 156 L292 178 L292 222 L426 296 L426 326 L292 308 L292 346 L338 378 L338 398 L276 382 L268 392 L244 392 L236 382 L174 398 L174 378 L220 346 L220 308 L86 326 L86 296 L220 222 L220 178 L240 156 Z" fill="#38bdf8"/></svg>`;
-                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-                const iconEl = document.getElementById('pwa-icon-link');
-                if (iconEl) iconEl.href = iconUrl;
-
-                const manifestObj = {
-                    name: 'AeroSim 3D — F-15 Tactical Flight Web App',
-                    short_name: 'AeroSim 3D',
-                    start_url: '.',
-                    display: 'standalone',
-                    background_color: '#0b1320',
-                    theme_color: '#0b1320',
-                    icons: [{ src: iconUrl, sizes: 'any', type: 'image/svg+xml' }]
-                };
-                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-                const manifestEl = document.getElementById('pwa-manifest-link');
-                if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
-                return;
-            }
-
-            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-                fetch('sw.js', { method: 'HEAD' })
-                    .then((res) => {
-                        if (res.ok) navigator.serviceWorker.register('sw.js').catch(() => {});
-                    })
-                    .catch(() => {});
-            }
-        })();
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
 
         let deferredInstallPrompt = null;
         const installBtn = document.getElementById('btn-install-pwa');
@@ -859,57 +845,67 @@
         });
 
         // ==========================================
-        // 1. PERSISTENT DEVICE STORAGE, UPGRADES & MATCH STATE
+        // 1. SIMULATION, LOCAL STORAGE & MULTI-LEVEL UPGRADES
         // ==========================================
-        const STORAGE_KEY = 'aerosim_3d_pilot_profile_v2_5';
+        const STORAGE_KEY = 'aerosim_3d_pilot_profile_v2_7';
         const ADMIN_PASSCODE = 'EAGLE-OPS-99';
         const DEFAULT_MATCH_DURATION = 300;
         const WORLD_BORDER_RADIUS = 4200;
-        const RADAR_MAX_RANGE = 3600;
         const BLUE_BASE_POS = new THREE.Vector3(0, 120, 1950);
         const RED_BASE_POS  = new THREE.Vector3(0, 120, -1950);
+
+        const CREDITS_PER_KILL = 150;
+        const XP_PER_KILL = 100;
+        const CREDITS_WIN_BONUS = 250;
+        const XP_WIN_BONUS = 150;
 
         const UPGRADE_CATALOG = [
             {
                 id: 'afterburner_mk2',
                 name: 'F100-PW-229 Engines',
-                desc: '+14% Top Airspeed & Climb Thrust',
-                cost: 950,
+                descPerLvl: '+6% Top Speed & Climb per Lvl',
+                baseCost: 900,
+                maxLevel: 5,
                 icon: 'fa-fire'
             },
             {
                 id: 'titanium_airframe',
                 name: 'Titanium Armor Plating',
-                desc: '+40 Max Hull HP (140 HP)',
-                cost: 1150,
+                descPerLvl: '+25 Max Hull HP per Lvl',
+                baseCost: 1100,
+                maxLevel: 5,
                 icon: 'fa-shield-alt'
             },
             {
                 id: 'dual_pylon_rack',
-                name: 'Dual AIM-9X Pylons',
-                desc: '+2 Missile Capacity & Faster Reload',
-                cost: 1650,
+                name: 'AIM-9X Pylon Racks',
+                descPerLvl: '+1 Missile Cap & Faster Reload per Lvl',
+                baseCost: 1500,
+                maxLevel: 5,
                 icon: 'fa-rocket'
             },
             {
                 id: 'vulcan_autoloader',
                 name: 'M61A2 High-Cycle Drum',
-                desc: '+30% Vulcan Fire Rate & Bolt Velocity',
-                cost: 1400,
+                descPerLvl: '+12% Vulcan Fire Rate per Lvl',
+                baseCost: 1300,
+                maxLevel: 5,
                 icon: 'fa-crosshairs'
             },
             {
                 id: 'fly_by_wire_plus',
                 name: 'Digital FBW Actuators',
-                desc: '+22% Pitch & Roll Agility',
-                cost: 1050,
+                descPerLvl: '+9% Pitch & Roll Agility per Lvl',
+                baseCost: 1000,
+                maxLevel: 5,
                 icon: 'fa-compass'
             },
             {
                 id: 'nanite_repair',
                 name: 'Auto-Repair Avionics',
-                desc: '2x Faster Hull Regeneration',
-                cost: 1300,
+                descPerLvl: '+3.5 HP/s Auto-Regen per Lvl',
+                baseCost: 1200,
+                maxLevel: 5,
                 icon: 'fa-wrench'
             }
         ];
@@ -954,7 +950,7 @@
                 wins: 0,
                 totalKills: 0,
                 bestRoundKills: 0,
-                ownedUpgrades: [],
+                upgradeLevels: {},
                 equippedUpgrades: [],
                 history: []
             },
@@ -985,8 +981,25 @@
             highlights: []
         };
 
-        function hasEquippedUpgrade(upgradeId) {
-            return SIM_STATE.career.equippedUpgrades.includes(upgradeId);
+        function getUpgradeLevel(upgradeId) {
+            return Math.max(0, Number(SIM_STATE.career.upgradeLevels[upgradeId]) || 0);
+        }
+
+        function getActiveUpgradeLevel(upgradeId) {
+            if (!SIM_STATE.career.equippedUpgrades.includes(upgradeId)) return 0;
+            return getUpgradeLevel(upgradeId);
+        }
+
+        function getTotalPurchasedUpgradeLevels() {
+            return Object.values(SIM_STATE.career.upgradeLevels).reduce((sum, lvl) => sum + (Number(lvl) || 0), 0);
+        }
+
+        function getNextUpgradeCost(upg) {
+            const currentLvl = getUpgradeLevel(upg.id);
+            const totalPurchased = getTotalPurchasedUpgradeLevels();
+            const itemMultiplier = Math.pow(1.55, currentLvl);
+            const globalMultiplier = 1 + totalPurchased * 0.18;
+            return Math.round((upg.baseCost * itemMultiplier * globalMultiplier) / 50) * 50;
         }
 
         function getXpRequiredForLevel(lvl) {
@@ -1024,12 +1037,18 @@
                     SIM_STATE.career.wins = Math.max(0, Number(parsed.career.wins) || 0);
                     SIM_STATE.career.totalKills = Math.max(0, Number(parsed.career.totalKills) || 0);
                     SIM_STATE.career.bestRoundKills = Math.max(0, Number(parsed.career.bestRoundKills) || 0);
-                    if (Array.isArray(parsed.career.ownedUpgrades)) {
-                        SIM_STATE.career.ownedUpgrades = parsed.career.ownedUpgrades;
+
+                    if (parsed.career.upgradeLevels && typeof parsed.career.upgradeLevels === 'object') {
+                        SIM_STATE.career.upgradeLevels = { ...parsed.career.upgradeLevels };
+                    } else if (Array.isArray(parsed.career.ownedUpgrades)) {
+                        parsed.career.ownedUpgrades.forEach(id => {
+                            SIM_STATE.career.upgradeLevels[id] = 1;
+                        });
                     }
+
                     if (Array.isArray(parsed.career.equippedUpgrades)) {
                         SIM_STATE.career.equippedUpgrades = parsed.career.equippedUpgrades.filter(id =>
-                            SIM_STATE.career.ownedUpgrades.includes(id)
+                            getUpgradeLevel(id) > 0
                         );
                     }
                     if (Array.isArray(parsed.career.history)) {
@@ -1039,103 +1058,129 @@
             } catch (e) {}
         }
 
-        function awardKillProgress(xpGain = 100, creditsGain = 150) {
-            SIM_STATE.career.totalKills++;
-            SIM_STATE.career.credits += creditsGain;
-            SIM_STATE.career.xp += xpGain;
-            SIM_STATE.roundCreditsEarned += creditsGain;
-            SIM_STATE.roundXpEarned += xpGain;
+        function grantPilotRewards(creditsAmount, xpAmount) {
+            SIM_STATE.career.credits += Math.max(0, creditsAmount);
+            SIM_STATE.career.xp += Math.max(0, xpAmount);
+            SIM_STATE.roundCreditsEarned += Math.max(0, creditsAmount);
+            SIM_STATE.roundXpEarned += Math.max(0, xpAmount);
 
-            let needed = getXpRequiredForLevel(SIM_STATE.career.level);
-            while (SIM_STATE.career.xp >= needed) {
-                SIM_STATE.career.xp -= needed;
+            while (SIM_STATE.career.xp >= getXpRequiredForLevel(SIM_STATE.career.level)) {
+                SIM_STATE.career.xp -= getXpRequiredForLevel(SIM_STATE.career.level);
                 SIM_STATE.career.level++;
-                needed = getXpRequiredForLevel(SIM_STATE.career.level);
-                pushKillFeed(`PROMOTED TO LEVEL ${SIM_STATE.career.level}!`, true);
+                pushKillFeed(`PROMOTED TO PILOT LEVEL ${SIM_STATE.career.level}!`, true);
             }
 
             saveProfileToDevice();
             refreshCareerAndShopUI();
         }
 
+        function getRankTitleForLevel(lvl) {
+            if (lvl >= 20) return 'AIR MARSHAL';
+            if (lvl >= 15) return 'COLONEL';
+            if (lvl >= 10) return 'LT. COLONEL';
+            if (lvl >= 7) return 'MAJOR';
+            if (lvl >= 4) return 'CAPTAIN';
+            if (lvl >= 2) return '1ST LIEUTENANT';
+            return 'FLIGHT CADET';
+        }
+
         function refreshCareerAndShopUI() {
             const c = SIM_STATE.career;
-            const needed = getXpRequiredForLevel(c.level);
-            const xpPct = Math.min(100, Math.round((c.xp / needed) * 100));
+            const reqXp = getXpRequiredForLevel(c.level);
+            const xpPct = Math.min(100, Math.round((c.xp / reqXp) * 100));
+            const rankName = getRankTitleForLevel(c.level);
 
-            const ranks = ['CADET', '2ND LIEUTENANT', '1ST LIEUTENANT', 'CAPTAIN', 'MAJOR', 'LT. COLONEL', 'COLONEL', 'WING COMMANDER'];
-            const rankTitle = ranks[Math.min(ranks.length - 1, Math.floor((c.level - 1) / 2))];
-
-            document.getElementById('header-pilot-level').textContent = c.level;
-            document.getElementById('header-pilot-credits').textContent = c.credits.toLocaleString();
+            document.getElementById('header-credits').textContent = c.credits.toLocaleString();
+            document.getElementById('header-level').textContent = c.level;
             document.getElementById('hangar-credits-display').textContent = c.credits.toLocaleString();
 
-            document.getElementById('hub-level-num').textContent = c.level;
-            document.getElementById('hub-pilot-rank').textContent = rankTitle;
+            document.getElementById('hub-pilot-rank').textContent = `LVL ${c.level} • ${rankName}`;
             document.getElementById('hub-xp-bar').style.width = `${xpPct}%`;
-            document.getElementById('hub-xp-text').textContent = `${c.xp} / ${needed} XP`;
 
-            document.getElementById('stat-level').textContent = c.level;
-            document.getElementById('stat-kills').textContent = c.totalKills;
-            document.getElementById('stat-wins').textContent = c.wins;
+            document.getElementById('career-level-title').textContent = `Level ${c.level} — ${rankName}`;
+            document.getElementById('career-xp-text').textContent = `${c.xp} / ${reqXp}`;
+            document.getElementById('career-xp-bar').style.width = `${xpPct}%`;
+
             document.getElementById('stat-sorties').textContent = c.sorties;
+            document.getElementById('stat-wins').textContent = c.wins;
+            document.getElementById('stat-kills').textContent = c.totalKills;
             document.getElementById('stat-best-kills').textContent = c.bestRoundKills;
 
             const listEl = document.getElementById('career-history-list');
             if (c.history.length > 0) {
                 listEl.innerHTML = c.history.map(item => `
-                    <div class="flex items-center justify-between bg-slate-950/85 border border-slate-800 rounded-xl px-3 py-2">
-                        <div>
-                            <span class="font-extrabold ${item.result === 'VICTORY' ? 'text-sky-400' : (item.result === 'DEFEAT' ? 'text-rose-400' : 'text-amber-300')}">${item.result}</span>
-                            <span class="text-[10px] text-slate-400 ml-1.5">${item.date || ''}</span>
-                        </div>
+                    <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
+                        <span class="font-extrabold ${item.result === 'VICTORY' ? 'text-sky-400' : (item.result === 'DEFEAT' ? 'text-rose-400' : 'text-amber-300')}">${item.result}</span>
                         <span class="mono text-slate-200">${item.score}</span>
-                        <span class="mono text-amber-300">${item.kills} Kills (+${item.credits || 0} CR)</span>
+                        <span class="mono text-amber-300">${item.kills} Kills (+${item.credits} CR)</span>
                     </div>
                 `).join('');
             }
 
             const shopGrid = document.getElementById('upgrades-shop-grid');
             shopGrid.innerHTML = UPGRADE_CATALOG.map(upg => {
-                const owned = c.ownedUpgrades.includes(upg.id);
-                const equipped = c.equippedUpgrades.includes(upg.id);
-                const canAfford = c.credits >= upg.cost;
+                const lvl = getUpgradeLevel(upg.id);
+                const owned = lvl > 0;
+                const isMax = lvl >= upg.maxLevel;
+                const equipped = SIM_STATE.career.equippedUpgrades.includes(upg.id);
+                const nextCost = getNextUpgradeCost(upg);
+                const canAfford = c.credits >= nextCost;
 
-                let actionBtnHtml = '';
+                let upgradeBtnHtml = '';
                 if (!owned) {
-                    actionBtnHtml = `
-                        <button data-upg-action="buy" data-upg-id="${upg.id}" class="upg-action-btn mt-2 w-full py-1.5 px-2.5 rounded-xl font-bold text-[11px] transition cursor-pointer ${
+                    upgradeBtnHtml = `
+                        <button data-upg-action="upgrade" data-upg-id="${upg.id}" class="upg-action-btn w-full py-1.5 px-2.5 rounded-xl font-bold text-[11px] transition cursor-pointer ${
                             canAfford
                                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
                                 : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
                         }">
-                            <i class="fas fa-shopping-cart mr-1"></i>Buy (${upg.cost.toLocaleString()} CR)
+                            <i class="fas fa-shopping-cart mr-1"></i>Unlock Lvl 1 (${nextCost.toLocaleString()} CR)
                         </button>
                     `;
-                } else if (equipped) {
-                    actionBtnHtml = `
-                        <button data-upg-action="remove" data-upg-id="${upg.id}" class="upg-action-btn mt-2 w-full py-1.5 px-2.5 rounded-xl bg-emerald-500/20 hover:bg-rose-500/25 border border-emerald-400 hover:border-rose-400 text-emerald-300 hover:text-rose-200 font-bold text-[11px] transition cursor-pointer">
-                            <i class="fas fa-check-circle mr-1"></i>Equipped (Tap to Remove)
+                } else if (!isMax) {
+                    upgradeBtnHtml = `
+                        <button data-upg-action="upgrade" data-upg-id="${upg.id}" class="upg-action-btn w-full py-1.5 px-2.5 rounded-xl font-bold text-[11px] transition cursor-pointer ${
+                            canAfford
+                                ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                                : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+                        }">
+                            <i class="fas fa-arrow-up mr-1"></i>Upgrade to Lvl ${lvl + 1} (${nextCost.toLocaleString()} CR)
                         </button>
                     `;
                 } else {
-                    actionBtnHtml = `
-                        <button data-upg-action="equip" data-upg-id="${upg.id}" class="upg-action-btn mt-2 w-full py-1.5 px-2.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400 text-sky-200 font-bold text-[11px] transition cursor-pointer">
-                            <i class="fas fa-plus-circle mr-1"></i>Equip Upgrade
-                        </button>
+                    upgradeBtnHtml = `
+                        <div class="w-full py-1.5 px-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 font-extrabold text-[11px] text-center">
+                            <i class="fas fa-crown mr-1"></i>MAX LEVEL (${upg.maxLevel}/${upg.maxLevel})
+                        </div>
                     `;
                 }
 
+                let toggleBtnHtml = '';
+                if (owned) {
+                    toggleBtnHtml = equipped
+                        ? `<button data-upg-action="remove" data-upg-id="${upg.id}" class="upg-action-btn w-full py-1.5 px-2.5 rounded-xl bg-emerald-500/20 hover:bg-rose-500/25 border border-emerald-400 hover:border-rose-400 text-emerald-300 hover:text-rose-200 font-bold text-[11px] transition cursor-pointer">
+                               <i class="fas fa-check-circle mr-1"></i>Equipped (Tap to Remove)
+                           </button>`
+                        : `<button data-upg-action="equip" data-upg-id="${upg.id}" class="upg-action-btn w-full py-1.5 px-2.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400 text-sky-200 font-bold text-[11px] transition cursor-pointer">
+                               <i class="fas fa-plus-circle mr-1"></i>Equip Upgrade
+                           </button>`;
+                }
+
                 return `
-                    <div class="p-3 rounded-2xl border ${equipped ? 'bg-sky-950/40 border-sky-400/60' : 'bg-slate-950/80 border-slate-800'} flex flex-col justify-between">
+                    <div class="p-3 rounded-2xl border ${equipped ? 'bg-sky-950/40 border-sky-400/60' : 'bg-slate-950/80 border-slate-800'} flex flex-col justify-between gap-2">
                         <div>
                             <div class="flex items-center justify-between gap-1">
                                 <span class="font-extrabold text-white"><i class="fas ${upg.icon} text-sky-400 mr-1.5"></i>${upg.name}</span>
-                                ${owned ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">OWNED</span>' : ''}
+                                <span class="mono text-[10px] font-extrabold px-2 py-0.5 rounded-lg ${owned ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40' : 'bg-slate-800 text-slate-400'}">
+                                    LVL ${lvl}/${upg.maxLevel}
+                                </span>
                             </div>
-                            <div class="text-[11px] text-slate-300 mt-1">${upg.desc}</div>
+                            <div class="text-[11px] text-slate-300 mt-1">${upg.descPerLvl}</div>
                         </div>
-                        ${actionBtnHtml}
+                        <div class="space-y-1.5">
+                            ${upgradeBtnHtml}
+                            ${toggleBtnHtml}
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -1147,14 +1192,20 @@
                     const item = UPGRADE_CATALOG.find(u => u.id === id);
                     if (!item) return;
 
-                    if (action === 'buy') {
-                        if (SIM_STATE.career.credits < item.cost || SIM_STATE.career.ownedUpgrades.includes(id)) return;
-                        SIM_STATE.career.credits -= item.cost;
-                        SIM_STATE.career.ownedUpgrades.push(id);
-                        SIM_STATE.career.equippedUpgrades.push(id);
-                        playToneSFX(520, 880, 0.2, 'triangle', 0.1);
+                    if (action === 'upgrade') {
+                        const currentLvl = getUpgradeLevel(id);
+                        if (currentLvl >= item.maxLevel) return;
+                        const cost = getNextUpgradeCost(item);
+                        if (SIM_STATE.career.credits < cost) return;
+
+                        SIM_STATE.career.credits -= cost;
+                        SIM_STATE.career.upgradeLevels[id] = currentLvl + 1;
+                        if (!SIM_STATE.career.equippedUpgrades.includes(id)) {
+                            SIM_STATE.career.equippedUpgrades.push(id);
+                        }
+                        playToneSFX(520 + currentLvl * 70, 920 + currentLvl * 80, 0.22, 'triangle', 0.1);
                     } else if (action === 'equip') {
-                        if (SIM_STATE.career.ownedUpgrades.includes(id) && !SIM_STATE.career.equippedUpgrades.includes(id)) {
+                        if (getUpgradeLevel(id) > 0 && !SIM_STATE.career.equippedUpgrades.includes(id)) {
                             SIM_STATE.career.equippedUpgrades.push(id);
                             playToneSFX(440, 660, 0.14, 'sine', 0.08);
                         }
@@ -1171,9 +1222,12 @@
         }
 
         function applyEquippedUpgradesToStats() {
-            SIM_STATE.maxHp = hasEquippedUpgrade('titanium_airframe') ? 140 : 100;
+            const armorLvl = getActiveUpgradeLevel('titanium_airframe');
+            const pylonLvl = getActiveUpgradeLevel('dual_pylon_rack');
+
+            SIM_STATE.maxHp = 100 + armorLvl * 25;
             SIM_STATE.hp = Math.min(SIM_STATE.maxHp, SIM_STATE.hp || SIM_STATE.maxHp);
-            SIM_STATE.maxMissiles = hasEquippedUpgrade('dual_pylon_rack') ? 8 : 6;
+            SIM_STATE.maxMissiles = 6 + pylonLvl;
             SIM_STATE.missilesRemaining = Math.min(SIM_STATE.maxMissiles, SIM_STATE.missilesRemaining);
         }
 
@@ -1360,7 +1414,7 @@
         });
 
         // ==========================================
-        // 3. DETAILED F-15 EAGLE FIGHTER MODEL BUILDER
+        // 3. ATTACHED F-15 EAGLE FIGHTER MODEL BUILDER
         // ==========================================
         function buildF15JetMesh(isPlayerOrBlue = true, liveryKey = 'ghost') {
             const jet = new THREE.Group();
@@ -1382,44 +1436,45 @@
                 opacity: 0.78
             });
 
-            // Central Fuselage Spine & Dorsal Speed Brake Humped Deck
+            // Central Fuselage Spine
             const spine = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.05, 11.8), fuselageMat);
             spine.castShadow = true;
             jet.add(spine);
 
-            const dorsalSpine = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.45, 8.6), camoMat);
-            dorsalSpine.position.set(0, 0.68, -0.3);
+            const dorsalSpine = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.45, 8.8), camoMat);
+            dorsalSpine.position.set(0, 0.65, -0.3);
             jet.add(dorsalSpine);
 
-            // Forward Cockpit, Bubble Canopy & Connected F-15 Nose Radome
+            // Forward Cockpit & Nose Radome (Flush with main spine)
             const noseGroup = new THREE.Group();
-            noseGroup.position.set(0, 0.04, -5.6);
+            noseGroup.position.set(0, 0.04, -5.5);
 
             const forwardBody = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.96, 3.8), fuselageMat);
-            forwardBody.position.z = -1.5;
+            forwardBody.position.z = -1.6;
             noseGroup.add(forwardBody);
 
-            const noseConeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.86, 3.2, 16), fuselageMat);
+            const noseConeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.86, 3.1, 16), fuselageMat);
             noseConeBase.rotation.x = -Math.PI / 2;
-            noseConeBase.position.set(0, -0.04, -4.8);
+            noseConeBase.position.set(0, -0.04, -4.95);
             noseGroup.add(noseConeBase);
 
             const radomeTip = new THREE.Mesh(new THREE.ConeGeometry(0.42, 2.3, 16), darkMetalMat);
             radomeTip.rotation.x = -Math.PI / 2;
-            radomeTip.position.set(0, -0.04, -7.5);
+            radomeTip.position.set(0, -0.05, -7.6);
             noseGroup.add(radomeTip);
 
             const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.74, 16, 12), canopyMat);
             canopy.scale.set(0.92, 0.85, 2.8);
-            canopy.position.set(0, 0.68, -1.5);
+            canopy.position.set(0, 0.72, -1.5);
             noseGroup.add(canopy);
 
             const canopyArch = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.05, 8, 16, Math.PI), darkMetalMat);
-            canopyArch.position.set(0, 0.54, -1.3);
+            canopyArch.position.set(0, 0.56, -1.3);
             noseGroup.add(canopyArch);
 
             jet.add(noseGroup);
 
+            // Side Air Intakes
             [-1.42, 1.42].forEach((ix) => {
                 const intake = new THREE.Mesh(new THREE.BoxGeometry(1.12, 1.15, 7.4), fuselageMat);
                 intake.position.set(ix, -0.02, -1.1);
@@ -1437,6 +1492,7 @@
                 jet.add(intakeVoid);
             });
 
+            // Swept Delta Wings
             const wingShape = new THREE.Shape();
             wingShape.moveTo(0, 0.6);
             wingShape.lineTo(1.2, 0.0);
@@ -1463,6 +1519,7 @@
             leftWing.position.set(-1.75, 0.34, -1.5);
             jet.add(leftWing);
 
+            // Underwing Pylons & Missiles
             const wingMissiles = [];
             [-3.6, 3.6].forEach((px) => {
                 const pylon = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 1.8), darkMetalMat);
@@ -1486,6 +1543,7 @@
                 wingMissiles.push(sidewinder);
             });
 
+            // Navigation Lights
             const portLight = new THREE.Mesh(new THREE.SphereGeometry(0.15, 6, 6), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
             portLight.position.set(-8.55, 0.34, 2.6);
             jet.add(portLight);
@@ -1494,6 +1552,7 @@
             stbdLight.position.set(8.55, 0.34, 2.6);
             jet.add(stbdLight);
 
+            // Ailerons
             const aileronLeft = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.11, 0.62), trimMat);
             aileronLeft.position.set(-6.1, 0.3, 3.15);
             jet.add(aileronLeft);
@@ -1502,33 +1561,35 @@
             aileronRight.position.set(6.1, 0.3, 3.15);
             jet.add(aileronRight);
 
-            // Twin Outward-Canted F-15 Vertical Tail Fins with Attached Tip Pods
+            // Twin Outward-Canted F-15 Vertical Tail Fins
             const vTailShape = new THREE.Shape();
             vTailShape.moveTo(0, 0);
-            vTailShape.lineTo(1.5, 2.95);
+            vTailShape.lineTo(1.6, 2.95);
             vTailShape.lineTo(2.45, 2.95);
             vTailShape.lineTo(2.65, 0);
             vTailShape.closePath();
             const vTailGeo = new THREE.ExtrudeGeometry(vTailShape, { depth: 0.12, bevelEnabled: false });
             vTailGeo.rotateY(Math.PI / 2);
 
-            const vTailLeftGroup = new THREE.Group();
-            vTailLeftGroup.position.set(-1.38, 0.45, 5.1);
-            vTailLeftGroup.rotation.z = 0.11;
             const vTailLeft = new THREE.Mesh(vTailGeo, camoMat);
-            const vTailTipLeft = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 1.15), trimMat);
-            vTailTipLeft.position.set(0.06, 2.98, -1.95);
-            vTailLeftGroup.add(vTailLeft, vTailTipLeft);
-            jet.add(vTailLeftGroup);
+            vTailLeft.position.set(-1.38, 0.44, 5.15);
+            vTailLeft.rotation.z = 0.11;
+            jet.add(vTailLeft);
 
-            const vTailRightGroup = new THREE.Group();
-            vTailRightGroup.position.set(1.26, 0.45, 5.1);
-            vTailRightGroup.rotation.z = -0.11;
+            const vTailTipLeft = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 1.15), trimMat);
+            vTailTipLeft.position.set(-1.66, 3.36, 3.12);
+            vTailTipLeft.rotation.z = 0.11;
+            jet.add(vTailTipLeft);
+
             const vTailRight = new THREE.Mesh(vTailGeo, camoMat);
+            vTailRight.position.set(1.26, 0.44, 5.15);
+            vTailRight.rotation.z = -0.11;
+            jet.add(vTailRight);
+
             const vTailTipRight = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 1.15), trimMat);
-            vTailTipRight.position.set(0.06, 2.98, -1.95);
-            vTailRightGroup.add(vTailRight, vTailTipRight);
-            jet.add(vTailRightGroup);
+            vTailTipRight.position.set(1.66, 3.36, 3.12);
+            vTailTipRight.rotation.z = -0.11;
+            jet.add(vTailTipRight);
 
             [-1.1, 1.1].forEach((vx) => {
                 const ventral = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.65, 1.8), darkMetalMat);
@@ -1536,39 +1597,41 @@
                 jet.add(ventral);
             });
 
+            // Rudders
             const rudderLeft = new THREE.Mesh(new THREE.BoxGeometry(0.13, 2.35, 0.58), trimMat);
-            rudderLeft.position.set(-1.52, 1.72, 5.15);
+            rudderLeft.position.set(-1.48, 1.72, 5.25);
             rudderLeft.rotation.z = 0.11;
             jet.add(rudderLeft);
 
             const rudderRight = new THREE.Mesh(new THREE.BoxGeometry(0.13, 2.35, 0.58), trimMat);
-            rudderRight.position.set(1.52, 1.72, 5.15);
+            rudderRight.position.set(1.48, 1.72, 5.25);
             rudderRight.rotation.z = -0.11;
             jet.add(rudderRight);
 
-            // Attached F-15 Dogtooth All-Moving Horizontal Stabilators
+            // Attached Horizontal Stabilators
             const elevatorGroup = new THREE.Group();
-            elevatorGroup.position.set(0, 0.06, 4.9);
-            const hStabLeft = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.14, 1.65), fuselageMat);
-            hStabLeft.position.set(-2.35, 0, 0.2);
+            elevatorGroup.position.set(0, 0.04, 4.95);
+            const hStabLeft = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 1.65), fuselageMat);
+            hStabLeft.position.set(-2.45, 0, 0.25);
             hStabLeft.rotation.y = 0.22;
-            const hStabRight = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.14, 1.65), fuselageMat);
-            hStabRight.position.set(2.35, 0, 0.2);
+            const hStabRight = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 1.65), fuselageMat);
+            hStabRight.position.set(2.45, 0, 0.25);
             hStabRight.rotation.y = -0.22;
             elevatorGroup.add(hStabLeft, hStabRight);
             jet.add(elevatorGroup);
 
+            // Twin Exhaust Nozzles & Afterburner Plumes
             const flameMat = new THREE.MeshBasicMaterial({ color: isPlayerOrBlue ? 0x38bdf8 : 0xfb923c, transparent: true, opacity: 0.9 });
             const flames = [];
             [-0.85, 0.85].forEach((nx) => {
                 const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.44, 1.05, 16), darkMetalMat);
                 nozzle.rotation.x = Math.PI / 2;
-                nozzle.position.set(nx, 0, 6.15);
+                nozzle.position.set(nx, 0, 6.05);
                 jet.add(nozzle);
 
                 const flame = new THREE.Mesh(new THREE.ConeGeometry(0.46, 3.9, 12), flameMat);
                 flame.rotation.x = Math.PI / 2;
-                flame.position.set(nx, 0, 8.2);
+                flame.position.set(nx, 0, 8.1);
                 jet.add(flame);
                 flames.push(flame);
             });
@@ -1597,7 +1660,6 @@
             playerAircraft.materials.fuselageMat.color.setHex(preset.body);
             playerAircraft.materials.camoMat.color.setHex(preset.camo);
             playerAircraft.materials.trimMat.color.setHex(preset.trim);
-            saveProfileToDevice();
         }
 
         // ==========================================
@@ -1716,8 +1778,10 @@
             });
         }
 
-        function spawnBullet(originPos, forwardDir, team, ownerName = 'PLAYER', speedBoost = 1.0) {
-            const bulletGroup = new THREE.Group();
+        // High-Visibility Red Tracer Rounds
+        function spawnBullet(originPos, forwardDir, team, ownerName = 'PLAYER', damageScale = 1.0) {
+            const tracerGroup = new THREE.Group();
+
             const outerGlow = new THREE.Mesh(
                 new THREE.CylinderGeometry(0.42, 0.42, 16, 8),
                 new THREE.MeshBasicMaterial({
@@ -1726,22 +1790,26 @@
                     opacity: 0.92
                 })
             );
-            const innerCore = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.18, 0.18, 15, 6),
-                new THREE.MeshBasicMaterial({ color: 0xffd6d6 })
+            tracerGroup.add(outerGlow);
+
+            const hotCore = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.18, 0.18, 14, 6),
+                new THREE.MeshBasicMaterial({ color: 0xffcdd2 })
             );
-            bulletGroup.add(outerGlow, innerCore);
-            bulletGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), forwardDir);
-            bulletGroup.position.copy(originPos).addScaledVector(forwardDir, 11);
-            scene.add(bulletGroup);
+            tracerGroup.add(hotCore);
+
+            tracerGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), forwardDir);
+            tracerGroup.position.copy(originPos).addScaledVector(forwardDir, 12);
+            scene.add(tracerGroup);
 
             bullets.push({
-                mesh: bulletGroup,
-                position: bulletGroup.position.clone(),
-                velocity: forwardDir.clone().multiplyScalar(880 * speedBoost),
+                mesh: tracerGroup,
+                position: tracerGroup.position.clone(),
+                velocity: forwardDir.clone().multiplyScalar(920),
                 team,
                 ownerName,
-                life: 1.4
+                damageScale,
+                life: 1.5
             });
         }
 
@@ -1811,7 +1879,7 @@
                 if (!jet.alive || jet.isBlue) continue;
                 const toJet = new THREE.Vector3().subVectors(jet.position, SIM_STATE.position);
                 const dist = toJet.length();
-                if (dist > 2400) continue;
+                if (dist > 2600) continue;
                 toJet.normalize();
                 const dot = forward.dot(toJet);
                 if (dot > bestScore) {
@@ -1824,10 +1892,10 @@
 
         function fireVulcanGun() {
             if (SIM_STATE.gunCooldown > 0 || SIM_STATE.crashed || SIM_STATE.paused || SIM_STATE.matchEnded) return;
-            const hasGunUpg = hasEquippedUpgrade('vulcan_autoloader');
-            SIM_STATE.gunCooldown = hasGunUpg ? 0.062 : 0.085;
+            const gunLvl = getActiveUpgradeLevel('vulcan_autoloader');
+            SIM_STATE.gunCooldown = 0.085 / (1 + gunLvl * 0.12);
             const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(SIM_STATE.quaternion);
-            spawnBullet(SIM_STATE.position, fwd, 'blue', `${SIM_STATE.playerCallsign} (YOU)`, hasGunUpg ? 1.2 : 1.0);
+            spawnBullet(SIM_STATE.position, fwd, 'blue', `${SIM_STATE.playerCallsign} (YOU)`, 1 + gunLvl * 0.08);
             playToneSFX(220, 95, 0.06, 'square', 0.05);
         }
 
@@ -1858,8 +1926,8 @@
                     SIM_STATE.blueScore++;
                     if (attackerName.includes('YOU')) {
                         SIM_STATE.playerKills++;
-                        awardKillProgress(100, 150);
-                        pushKillFeed(`SPLASHED ${jet.callsign}! (+150 CR • +100 XP)`, true);
+                        grantPilotRewards(CREDITS_PER_KILL, XP_PER_KILL);
+                        pushKillFeed(`${attackerName} splashed ${jet.callsign} (+${CREDITS_PER_KILL} CR)`, true);
                     } else {
                         pushKillFeed(`${attackerName} splashed ${jet.callsign}`, true);
                     }
@@ -1890,6 +1958,7 @@
                 setTimeout(() => {
                     if (!SIM_STATE.matchEnded) {
                         SIM_STATE.crashed = false;
+                        applyEquippedUpgradesToStats();
                         SIM_STATE.hp = SIM_STATE.maxHp;
                         SIM_STATE.position.set(0, 420, 1450);
                         SIM_STATE.quaternion.identity();
@@ -1901,7 +1970,8 @@
         }
 
         function updateCombat(dt) {
-            const reloadInterval = hasEquippedUpgrade('dual_pylon_rack') ? 5.2 : 7.5;
+            const pylonLvl = getActiveUpgradeLevel('dual_pylon_rack');
+            const reloadInterval = Math.max(3.2, 7.5 - pylonLvl * 0.7);
             if (SIM_STATE.missilesRemaining < SIM_STATE.maxMissiles) {
                 SIM_STATE.missileReloadTimer += dt;
                 if (SIM_STATE.missileReloadTimer >= reloadInterval) {
@@ -1911,7 +1981,8 @@
             }
 
             SIM_STATE.timeSinceLastHit += dt;
-            const regenRate = hasEquippedUpgrade('nanite_repair') ? 14 : 7;
+            const repairLvl = getActiveUpgradeLevel('nanite_repair');
+            const regenRate = 7 + repairLvl * 3.5;
             if (!SIM_STATE.crashed && SIM_STATE.timeSinceLastHit > 4.5 && SIM_STATE.hp < SIM_STATE.maxHp) {
                 SIM_STATE.hp = Math.min(SIM_STATE.maxHp, SIM_STATE.hp + regenRate * dt);
             }
@@ -2008,7 +2079,7 @@
                     for (const jet of aiJets) {
                         if (!jet.alive || jet.team === b.team) continue;
                         if (b.position.distanceTo(jet.position) < 16) {
-                            damageJet(jet, 24, b.ownerName);
+                            damageJet(jet, 24 * (b.damageScale || 1), b.ownerName);
                             hit = true;
                             break;
                         }
@@ -2051,7 +2122,7 @@
                 let targetPos = null;
                 if (m.target === 'PLAYER' && !SIM_STATE.crashed) {
                     targetPos = SIM_STATE.position;
-                    if (m.team === 'red' && m.position.distanceTo(SIM_STATE.position) < 1450) {
+                    if (m.team === 'red' && m.position.distanceTo(SIM_STATE.position) < 1650) {
                         SIM_STATE.incomingMissileAlert = true;
                     }
                 } else if (m.target && m.target.alive) {
@@ -2156,13 +2227,15 @@
             const steerX = shapeCurve(SIM_STATE.smoothedAim.x) * SIM_STATE.controlSensitivity;
             const steerY = shapeCurve(SIM_STATE.smoothedAim.y) * SIM_STATE.controlSensitivity;
 
-            const engineBoost = hasEquippedUpgrade('afterburner_mk2') ? 1.14 : 1.0;
-            const agilityBoost = hasEquippedUpgrade('fly_by_wire_plus') ? 1.22 : 1.0;
+            const engineLvl = getActiveUpgradeLevel('afterburner_mk2');
+            const fbwLvl = getActiveUpgradeLevel('fly_by_wire_plus');
+            const engineBoost = 1 + engineLvl * 0.06;
+            const agilityBoost = 1 + fbwLvl * 0.09;
 
             const fwdTemp = new THREE.Vector3(0, 0, -1).applyQuaternion(SIM_STATE.quaternion);
             const targetSpeed = (125 + SIM_STATE.throttle * 235 - fwdTemp.y * 45) * engineBoost;
             SIM_STATE.speed += (targetSpeed - SIM_STATE.speed) * Math.min(1, dt * 3.4);
-            SIM_STATE.speed = Math.max(105, Math.min(445, SIM_STATE.speed));
+            SIM_STATE.speed = Math.max(105, Math.min(480, SIM_STATE.speed));
 
             const curEuler = new THREE.Euler().setFromQuaternion(SIM_STATE.quaternion, 'YXZ');
             const maxTurnBank = 0.72;
@@ -2175,8 +2248,8 @@
             }
 
             const pitchRate = -steerY * 1.55 * agilityBoost;
-            const rollRate = steeringRollRate + (activeRoll * 3.2 * agilityBoost);
-            const yawRate = (activeYaw * 1.15) - (steerX * 0.95 * agilityBoost);
+            const rollRate = (steeringRollRate + (activeRoll * 3.2)) * agilityBoost;
+            const yawRate = ((activeYaw * 1.15) - (steerX * 0.95)) * agilityBoost;
 
             const rotDelta = new THREE.Euler(pitchRate * dt, yawRate * dt, rollRate * dt, 'YXZ');
             const qDelta = new THREE.Quaternion().setFromEuler(rotDelta);
@@ -2244,7 +2317,7 @@
 
             if (SIM_STATE.cameraMode === 0) {
                 playerAircraft.noseGroup.scale.set(1, 1, 1);
-                playerAircraft.noseGroup.position.set(0, 0.04, -5.6);
+                playerAircraft.noseGroup.position.set(0, 0.04, -5.5);
 
                 const desiredCamOffset = new THREE.Vector3(0, 6.2, 24.5).applyQuaternion(SIM_STATE.quaternion);
                 const desiredCamPos = SIM_STATE.position.clone().add(desiredCamOffset);
@@ -2267,34 +2340,23 @@
         }
 
         // ==========================================
-        // 6. END-OF-ROUND RTB, HIGHLIGHTS & SAVED CAREER LOG
+        // 6. END-OF-ROUND RTB, HIGHLIGHTS & LOCAL SAVE
         // ==========================================
-        function updateCareerRecords(didWin) {
+        function finalizeSortieCareer(didWin) {
             SIM_STATE.career.sorties++;
             if (didWin) {
                 SIM_STATE.career.wins++;
-                SIM_STATE.career.credits += 250;
-                SIM_STATE.career.xp += 150;
-                SIM_STATE.roundCreditsEarned += 250;
-                SIM_STATE.roundXpEarned += 150;
-
-                let needed = getXpRequiredForLevel(SIM_STATE.career.level);
-                while (SIM_STATE.career.xp >= needed) {
-                    SIM_STATE.career.xp -= needed;
-                    SIM_STATE.career.level++;
-                    needed = getXpRequiredForLevel(SIM_STATE.career.level);
-                }
+                grantPilotRewards(CREDITS_WIN_BONUS, XP_WIN_BONUS);
             }
 
+            SIM_STATE.career.totalKills += SIM_STATE.playerKills;
             if (SIM_STATE.playerKills > SIM_STATE.career.bestRoundKills) {
                 SIM_STATE.career.bestRoundKills = SIM_STATE.playerKills;
             }
 
             const resultLabel = SIM_STATE.blueScore > SIM_STATE.redScore ? 'VICTORY' : (SIM_STATE.redScore > SIM_STATE.blueScore ? 'DEFEAT' : 'DRAW');
-            const nowStr = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
             SIM_STATE.career.history.unshift({
                 result: resultLabel,
-                date: nowStr,
                 score: `${SIM_STATE.blueScore} - ${SIM_STATE.redScore}`,
                 kills: SIM_STATE.playerKills,
                 credits: SIM_STATE.roundCreditsEarned
@@ -2312,7 +2374,7 @@
             SIM_STATE.cinematicPhase = 'RTB';
             SIM_STATE.cinematicTimer = 5.5;
             document.getElementById('cinematic-controls').classList.remove('hidden');
-            updateCareerRecords(SIM_STATE.blueScore > SIM_STATE.redScore);
+            finalizeSortieCareer(SIM_STATE.blueScore > SIM_STATE.redScore);
         }
 
         function showFinalScoreboard() {
@@ -2338,9 +2400,8 @@
             document.getElementById('final-blue-score').textContent = SIM_STATE.blueScore;
             document.getElementById('final-red-score').textContent = SIM_STATE.redScore;
             document.getElementById('final-player-kills').textContent = SIM_STATE.playerKills;
-            document.getElementById('final-credits-earned').textContent = SIM_STATE.roundCreditsEarned;
-            document.getElementById('final-xp-earned').textContent = SIM_STATE.roundXpEarned;
-            document.getElementById('final-level-display').textContent = SIM_STATE.career.level;
+            document.getElementById('final-credits-earned').textContent = `+${SIM_STATE.roundCreditsEarned.toLocaleString()} CR`;
+            document.getElementById('final-pilot-level').textContent = `LVL ${SIM_STATE.career.level}`;
 
             const modal = document.getElementById('gameover-modal');
             modal.classList.remove('hidden');
@@ -2413,7 +2474,7 @@
         }
 
         // ==========================================
-        // 7. ENHANCED LONG-RANGE TACTICAL RADAR SCOPE (3600m)
+        // 7. TACTICAL HUD & LONG-RANGE 3600m RADAR SCOPE
         // ==========================================
         const radarCanvas = document.getElementById('radar-canvas');
         const radarCtx = radarCanvas.getContext('2d');
@@ -2427,23 +2488,24 @@
             const cx = w / 2;
             const cy = h / 2;
             const maxR = cx - 6;
-            const radarRange = RADAR_MAX_RANGE;
+            const radarRange = 3600;
 
             radarCtx.clearRect(0, 0, w, h);
 
-            radarCtx.fillStyle = 'rgba(6, 13, 25, 0.92)';
+            radarCtx.fillStyle = 'rgba(7, 15, 28, 0.92)';
             radarCtx.beginPath();
             radarCtx.arc(cx, cy, maxR, 0, Math.PI * 2);
             radarCtx.fill();
 
             radarCtx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
-            radarCtx.lineWidth = 1.1;
+            radarCtx.lineWidth = 1;
             [0.33, 0.66, 1].forEach(f => {
                 radarCtx.beginPath();
                 radarCtx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
                 radarCtx.stroke();
             });
 
+            // Crosshair lines
             radarCtx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
             radarCtx.beginPath();
             radarCtx.moveTo(cx - maxR, cy);
@@ -2452,15 +2514,17 @@
             radarCtx.lineTo(cx, cy + maxR);
             radarCtx.stroke();
 
-            radarCtx.fillStyle = 'rgba(56, 189, 248, 0.13)';
+            // Forward Sensor Cone
+            radarCtx.fillStyle = 'rgba(56, 189, 248, 0.14)';
             radarCtx.beginPath();
             radarCtx.moveTo(cx, cy);
             radarCtx.arc(cx, cy, maxR, -Math.PI / 2 - 0.45, -Math.PI / 2 + 0.45);
             radarCtx.closePath();
             radarCtx.fill();
 
+            // Rotating Sweep Line
             radarSweepAngle = (radarSweepAngle + dt * 3.2) % (Math.PI * 2);
-            radarCtx.strokeStyle = 'rgba(52, 211, 153, 0.72)';
+            radarCtx.strokeStyle = 'rgba(52, 211, 153, 0.7)';
             radarCtx.lineWidth = 1.6;
             radarCtx.beginPath();
             radarCtx.moveTo(cx, cy);
@@ -2472,18 +2536,19 @@
             const cosH = Math.cos(-heading);
             const sinH = Math.sin(-heading);
 
-            function worldToRadar(pos, clampEdge = false) {
+            function worldToRadar(pos, clampToEdge = false) {
                 const dx = pos.x - SIM_STATE.position.x;
                 const dz = pos.z - SIM_STATE.position.z;
                 const dist = Math.hypot(dx, dz);
-                if (dist > radarRange && !clampEdge) return null;
-                const effectiveDist = Math.min(dist, radarRange);
+                if (dist > radarRange && !clampToEdge) return null;
+                const effectiveDist = clampToEdge ? Math.min(dist, radarRange) : dist;
                 const scaleFactor = dist > 0 ? (effectiveDist / dist) : 1;
-                const rx = ((dx * scaleFactor) * cosH - (dz * scaleFactor) * sinH) / radarRange * maxR;
-                const rz = ((dx * scaleFactor) * sinH + (dz * scaleFactor) * cosH) / radarRange * maxR;
-                return { x: cx + rx, y: cy + rz, clamped: dist > radarRange };
+                const rx = ((dx * cosH - dz * sinH) * scaleFactor) / radarRange * maxR;
+                const rz = ((dx * sinH + dz * cosH) * scaleFactor) / radarRange * maxR;
+                return { x: cx + rx, y: cy + rz, isEdge: dist > radarRange };
             }
 
+            // Plot Allied & Enemy Jets with directional heading pointers
             for (const jet of aiJets) {
                 if (!jet.alive) continue;
                 const pt = worldToRadar(jet.position, true);
@@ -2495,46 +2560,49 @@
                 radarCtx.save();
                 radarCtx.translate(pt.x, pt.y);
                 radarCtx.rotate(jHeading);
+
                 radarCtx.fillStyle = jet.isBlue ? '#38bdf8' : '#f43f5e';
-                radarCtx.globalAlpha = pt.clamped ? 0.65 : 1.0;
                 radarCtx.beginPath();
-                radarCtx.moveTo(0, -5.5);
-                radarCtx.lineTo(4.2, 4.5);
-                radarCtx.lineTo(0, 2.5);
-                radarCtx.lineTo(-4.2, 4.5);
+                radarCtx.moveTo(0, -5);
+                radarCtx.lineTo(3.8, 3.8);
+                radarCtx.lineTo(0, 1.8);
+                radarCtx.lineTo(-3.8, 3.8);
                 radarCtx.closePath();
                 radarCtx.fill();
                 radarCtx.restore();
             }
 
+            // Plot Active Missiles
             for (const m of missiles) {
                 const pt = worldToRadar(m.position, false);
                 if (!pt) continue;
                 if (m.team === 'red') {
                     radarCtx.fillStyle = '#fb923c';
                     radarCtx.beginPath();
-                    radarCtx.moveTo(pt.x, pt.y - 5);
-                    radarCtx.lineTo(pt.x + 5, pt.y);
-                    radarCtx.lineTo(pt.x, pt.y + 5);
-                    radarCtx.lineTo(pt.x - 5, pt.y);
+                    radarCtx.moveTo(pt.x, pt.y - 4.5);
+                    radarCtx.lineTo(pt.x + 4.5, pt.y);
+                    radarCtx.lineTo(pt.x, pt.y + 4.5);
+                    radarCtx.lineTo(pt.x - 4.5, pt.y);
                     radarCtx.closePath();
                     radarCtx.fill();
                 } else {
                     radarCtx.fillStyle = '#67e8f9';
                     radarCtx.beginPath();
-                    radarCtx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2);
+                    radarCtx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
                     radarCtx.fill();
                 }
             }
 
-            radarCtx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+            // Range Label
+            radarCtx.fillStyle = 'rgba(148, 163, 184, 0.75)';
             radarCtx.font = 'bold 9px JetBrains Mono, monospace';
             radarCtx.textAlign = 'center';
-            radarCtx.fillText('3.6K', cx, h - 10);
+            radarCtx.fillText('3.6KM', cx, maxR - 3);
 
+            // Center Player Chevron
             radarCtx.fillStyle = '#f8fafc';
             radarCtx.beginPath();
-            radarCtx.moveTo(cx, cy - 6);
+            radarCtx.moveTo(cx, cy - 5.5);
             radarCtx.lineTo(cx + 4.5, cy + 4.5);
             radarCtx.lineTo(cx - 4.5, cy + 4.5);
             radarCtx.closePath();
@@ -2884,22 +2952,15 @@
             });
         });
 
-        function syncLiveryButtonsUI() {
-            document.querySelectorAll('.livery-btn').forEach(b => {
-                const key = b.getAttribute('data-livery');
-                if (key === SIM_STATE.selectedLivery) {
-                    b.className = 'livery-btn p-2.5 rounded-xl bg-sky-500/20 border border-sky-400 text-white text-left cursor-pointer';
-                } else {
-                    b.className = 'livery-btn p-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-300 text-left cursor-pointer';
-                }
-            });
-        }
-
         document.querySelectorAll('.livery-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const key = btn.getAttribute('data-livery');
                 applyPlayerLivery(key);
-                syncLiveryButtonsUI();
+                saveProfileToDevice();
+                document.querySelectorAll('.livery-btn').forEach(b => {
+                    b.className = 'livery-btn p-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-300 text-left cursor-pointer';
+                });
+                btn.className = 'livery-btn p-2.5 rounded-xl bg-sky-500/20 border border-sky-400 text-white text-left cursor-pointer';
             });
         });
 
@@ -2911,11 +2972,11 @@
 
         document.getElementById('settings-toggle-sound').addEventListener('click', (e) => {
             SIM_STATE.soundEnabled = !SIM_STATE.soundEnabled;
+            saveProfileToDevice();
             e.target.textContent = SIM_STATE.soundEnabled ? 'ENABLED' : 'MUTED';
             e.target.className = SIM_STATE.soundEnabled
                 ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-bold cursor-pointer'
                 : 'px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-400 font-bold cursor-pointer';
-            saveProfileToDevice();
         });
 
         document.getElementById('settings-toggle-camera').addEventListener('click', (e) => {
@@ -2926,8 +2987,8 @@
         document.getElementById('settings-sens-slider').addEventListener('input', (e) => {
             const pct = parseInt(e.target.value, 10);
             SIM_STATE.controlSensitivity = pct / 100;
-            document.getElementById('settings-sens-val').textContent = `${pct}%`;
             saveProfileToDevice();
+            document.getElementById('settings-sens-val').textContent = `${pct}%`;
         });
 
         document.getElementById('btn-toggle-fullscreen').addEventListener('click', () => {
@@ -2948,9 +3009,11 @@
             SIM_STATE.playerKills = 0;
             SIM_STATE.roundCreditsEarned = 0;
             SIM_STATE.roundXpEarned = 0;
+
             applyEquippedUpgradesToStats();
             SIM_STATE.hp = SIM_STATE.maxHp;
             SIM_STATE.missilesRemaining = SIM_STATE.maxMissiles;
+
             SIM_STATE.throttle = 1.0;
             SIM_STATE.speed = 350;
             SIM_STATE.aimInput = { x: 0, y: 0 };
@@ -3033,8 +3096,8 @@
         document.getElementById('btn-camera').addEventListener('click', toggleCameraMode);
         document.getElementById('btn-sound').addEventListener('click', () => {
             SIM_STATE.soundEnabled = !SIM_STATE.soundEnabled;
-            document.getElementById('icon-sound').className = SIM_STATE.soundEnabled ? 'fas fa-volume-up text-[10px] sm:text-xs' : 'fas fa-volume-mute text-[10px] sm:text-xs text-slate-400';
             saveProfileToDevice();
+            document.getElementById('icon-sound').className = SIM_STATE.soundEnabled ? 'fas fa-volume-up text-[10px] sm:text-xs' : 'fas fa-volume-mute text-[10px] sm:text-xs text-slate-400';
         });
         document.getElementById('btn-reset').addEventListener('click', resetSortie);
         document.getElementById('btn-pause-restart').addEventListener('click', resetSortie);
@@ -3044,7 +3107,7 @@
         document.getElementById('btn-skip-cinematic').addEventListener('click', showFinalScoreboard);
 
         // ==========================================
-        // 11. ADMIN PANEL LOGIC + 2D/3D PAUSED SCENE MAP + CREDITS/LEVEL/UPGRADE CONTROLS
+        // 11. ADMIN PANEL LOGIC + 2D/3D PAUSED SCENE MAP
         // ==========================================
         const adminModal = document.getElementById('admin-modal');
         const adminMapCanvas = document.getElementById('admin-map-canvas');
@@ -3059,7 +3122,6 @@
             SIM_STATE.paused = true;
             document.getElementById('pause-modal').classList.add('hidden');
             document.getElementById('pause-modal').classList.remove('flex');
-            document.getElementById('admin-reset-upgrades-box').classList.add('hidden');
 
             adminModal.classList.remove('hidden');
             adminModal.classList.add('flex');
@@ -3080,7 +3142,6 @@
         function closeAdminModal() {
             adminModal.classList.add('hidden');
             adminModal.classList.remove('flex');
-            document.getElementById('admin-reset-upgrades-box').classList.add('hidden');
         }
 
         function syncAdminFields() {
@@ -3088,8 +3149,10 @@
             document.getElementById('admin-red-score').value = SIM_STATE.redScore;
             document.getElementById('admin-time-limit').value = Math.round(SIM_STATE.matchDuration);
             document.getElementById('admin-time-left').value = Math.max(1, Math.round(SIM_STATE.matchTimeRemaining));
-            document.getElementById('admin-pilot-credits').value = Math.round(SIM_STATE.career.credits);
-            document.getElementById('admin-pilot-level').value = Math.max(1, Math.round(SIM_STATE.career.level));
+            document.getElementById('admin-credits').value = SIM_STATE.career.credits;
+            document.getElementById('admin-level').value = SIM_STATE.career.level;
+            document.getElementById('admin-reset-upg-pass').value = '';
+            document.getElementById('admin-reset-upg-status').classList.add('hidden');
 
             const tbody = document.getElementById('admin-telemetry-tbody');
             tbody.innerHTML = '';
@@ -3310,43 +3373,6 @@
             }
         });
 
-        // Password-Protected Reset Upgrades Handlers
-        document.getElementById('btn-admin-reset-upgrades-prompt').addEventListener('click', () => {
-            const box = document.getElementById('admin-reset-upgrades-box');
-            const statusEl = document.getElementById('admin-reset-upg-status');
-            document.getElementById('admin-reset-upg-pass').value = '';
-            statusEl.classList.add('hidden');
-            box.classList.remove('hidden');
-        });
-
-        document.getElementById('btn-cancel-reset-upgrades').addEventListener('click', () => {
-            document.getElementById('admin-reset-upgrades-box').classList.add('hidden');
-        });
-
-        document.getElementById('btn-confirm-reset-upgrades').addEventListener('click', () => {
-            const passInput = document.getElementById('admin-reset-upg-pass').value.trim();
-            const statusEl = document.getElementById('admin-reset-upg-status');
-
-            if (passInput !== ADMIN_PASSCODE) {
-                statusEl.textContent = 'Invalid Passcode — Upgrade Reset Denied';
-                statusEl.className = 'text-xs font-bold text-rose-400';
-                statusEl.classList.remove('hidden');
-                return;
-            }
-
-            SIM_STATE.career.ownedUpgrades = [];
-            SIM_STATE.career.equippedUpgrades = [];
-            applyEquippedUpgradesToStats();
-            saveProfileToDevice();
-            refreshCareerAndShopUI();
-            syncAdminFields();
-
-            statusEl.textContent = 'All aircraft upgrades reset on this device.';
-            statusEl.className = 'text-xs font-bold text-emerald-400';
-            statusEl.classList.remove('hidden');
-            playToneSFX(300, 140, 0.25, 'sawtooth', 0.1);
-        });
-
         document.getElementById('btn-toggle-admin-map').addEventListener('click', () => {
             adminMapIs3D = !adminMapIs3D;
             const btn = document.getElementById('btn-toggle-admin-map');
@@ -3366,8 +3392,8 @@
             const rScore  = parseInt(document.getElementById('admin-red-score').value, 10);
             const tLimit  = parseInt(document.getElementById('admin-time-limit').value, 10);
             const tLeft   = parseInt(document.getElementById('admin-time-left').value, 10);
-            const credits = parseInt(document.getElementById('admin-pilot-credits').value, 10);
-            const level   = parseInt(document.getElementById('admin-pilot-level').value, 10);
+            const credits = parseInt(document.getElementById('admin-credits').value, 10);
+            const level   = parseInt(document.getElementById('admin-level').value, 10);
 
             if (!isNaN(bScore) && bScore >= 0) SIM_STATE.blueScore = bScore;
             if (!isNaN(rScore) && rScore >= 0) SIM_STATE.redScore = rScore;
@@ -3392,8 +3418,33 @@
             triggerMatchEnd();
         });
 
+        // Password-Protected Reset Upgrades Action
+        document.getElementById('btn-confirm-reset-upgrades').addEventListener('click', () => {
+            const passInput = document.getElementById('admin-reset-upg-pass').value.trim();
+            const statusEl = document.getElementById('admin-reset-upg-status');
+
+            if (passInput !== ADMIN_PASSCODE) {
+                statusEl.textContent = 'Invalid Passcode — Upgrade Reset Denied';
+                statusEl.className = 'text-xs font-bold text-rose-400';
+                statusEl.classList.remove('hidden');
+                return;
+            }
+
+            SIM_STATE.career.upgradeLevels = {};
+            SIM_STATE.career.equippedUpgrades = [];
+            applyEquippedUpgradesToStats();
+            saveProfileToDevice();
+            refreshCareerAndShopUI();
+            syncAdminFields();
+
+            statusEl.textContent = 'All aircraft upgrade levels reset on this device.';
+            statusEl.className = 'text-xs font-bold text-emerald-400';
+            statusEl.classList.remove('hidden');
+            playToneSFX(300, 140, 0.25, 'sawtooth', 0.1);
+        });
+
         // ==========================================
-        // 12. MAIN ANIMATION LOOP & RESIZE HANDLER
+        // 12. MAIN ANIMATION LOOP & INITIALIZATION
         // ==========================================
         let lastFrameTime = performance.now();
 
@@ -3440,22 +3491,25 @@
 
         window.onload = function () {
             loadProfileFromDevice();
-            document.getElementById('hangar-callsign-input').value = SIM_STATE.playerCallsign;
             applyPlayerLivery(SIM_STATE.selectedLivery);
-            syncLiveryButtonsUI();
             applyEquippedUpgradesToStats();
-            SIM_STATE.hp = SIM_STATE.maxHp;
-            SIM_STATE.missilesRemaining = SIM_STATE.maxMissiles;
 
-            const sensPct = Math.round(SIM_STATE.controlSensitivity * 100);
-            document.getElementById('settings-sens-slider').value = sensPct;
-            document.getElementById('settings-sens-val').textContent = `${sensPct}%`;
+            document.getElementById('hangar-callsign-input').value = SIM_STATE.playerCallsign;
+            document.getElementById('settings-sens-slider').value = Math.round(SIM_STATE.controlSensitivity * 100);
+            document.getElementById('settings-sens-val').textContent = `${Math.round(SIM_STATE.controlSensitivity * 100)}%`;
 
-            const sndBtn = document.getElementById('settings-toggle-sound');
-            sndBtn.textContent = SIM_STATE.soundEnabled ? 'ENABLED' : 'MUTED';
-            sndBtn.className = SIM_STATE.soundEnabled
-                ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-bold cursor-pointer'
-                : 'px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-400 font-bold cursor-pointer';
+            const soundBtn = document.getElementById('settings-toggle-sound');
+            soundBtn.textContent = SIM_STATE.soundEnabled ? 'ENABLED' : 'MUTED';
+            if (!SIM_STATE.soundEnabled) {
+                soundBtn.className = 'px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-400 font-bold cursor-pointer';
+            }
+
+            document.querySelectorAll('.livery-btn').forEach(b => {
+                const isSel = b.getAttribute('data-livery') === SIM_STATE.selectedLivery;
+                b.className = isSel
+                    ? 'livery-btn p-2.5 rounded-xl bg-sky-500/20 border border-sky-400 text-white text-left cursor-pointer'
+                    : 'livery-btn p-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-300 text-left cursor-pointer';
+            });
 
             refreshCareerAndShopUI();
             initSquadrons();
