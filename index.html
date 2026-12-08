@@ -7,8 +7,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AeroSim 3D">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link id="pwa-manifest-link" rel="manifest" href="manifest.json">
+    <link id="pwa-icon-link" rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="apple-touch-icon" href="icon.svg">
     <title>AeroSim 3D — F-15 Tactical Flight Web App</title>
     <!-- Tailwind CSS -->
@@ -237,8 +237,11 @@
                         <i class="fas fa-fighter-jet"></i>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             <span class="text-[10px] font-extrabold uppercase tracking-widest text-sky-400">AeroSim Tactical Web App</span>
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">
+                                v2.4 • Made by Gemini
+                            </span>
                             <span id="pwa-status-badge" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                                 <i class="fas fa-bolt mr-1"></i>WEB APP READY
                             </span>
@@ -753,11 +756,39 @@
 
     <script>
         // ==========================================
-        // 0. SERVICE WORKER & INSTALL PROMPT REGISTRATION
+        // 0. SAFE PWA MANIFEST & SERVICE WORKER SETUP
         // ==========================================
-        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-            navigator.serviceWorker.register('sw.js').catch(() => {});
-        }
+        (function setupPWA() {
+            const isOnlineSandbox = location.hostname.includes('onecompiler') || location.protocol === 'about:' || location.protocol === 'blob:';
+            if (isOnlineSandbox) {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b1320"/><path d="M256 78 L272 156 L292 178 L292 222 L426 296 L426 326 L292 308 L292 346 L338 378 L338 398 L276 382 L268 392 L244 392 L236 382 L174 398 L174 378 L220 346 L220 308 L86 326 L86 296 L220 222 L220 178 L240 156 Z" fill="#38bdf8"/></svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+                const iconEl = document.getElementById('pwa-icon-link');
+                if (iconEl) iconEl.href = iconUrl;
+
+                const manifestObj = {
+                    name: 'AeroSim 3D — F-15 Tactical Flight Web App',
+                    short_name: 'AeroSim 3D',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0b1320',
+                    theme_color: '#0b1320',
+                    icons: [{ src: iconUrl, sizes: 'any', type: 'image/svg+xml' }]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestEl = document.getElementById('pwa-manifest-link');
+                if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+                return;
+            }
+
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                fetch('sw.js', { method: 'HEAD' })
+                    .then((res) => {
+                        if (res.ok) navigator.serviceWorker.register('sw.js').catch(() => {});
+                    })
+                    .catch(() => {});
+            }
+        })();
 
         let deferredInstallPrompt = null;
         const installBtn = document.getElementById('btn-install-pwa');
@@ -1053,38 +1084,40 @@
                 opacity: 0.78
             });
 
+            // Central Fuselage Spine & Dorsal Speed Brake Humped Deck
             const spine = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.05, 11.8), fuselageMat);
             spine.castShadow = true;
             jet.add(spine);
 
             const dorsalSpine = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.45, 8.6), camoMat);
-            dorsalSpine.position.set(0, 0.65, -0.4);
+            dorsalSpine.position.set(0, 0.68, -0.3);
             jet.add(dorsalSpine);
 
+            // Forward Cockpit, Bubble Canopy & Connected F-15 Nose Radome
             const noseGroup = new THREE.Group();
-            noseGroup.position.set(0, 0.05, -5.8);
+            noseGroup.position.set(0, 0.04, -5.6);
 
-            const forwardBody = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.92, 3.6), fuselageMat);
-            forwardBody.position.z = -1.6;
+            const forwardBody = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.96, 3.8), fuselageMat);
+            forwardBody.position.z = -1.5;
             noseGroup.add(forwardBody);
 
-            const noseConeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.84, 3.2, 16), fuselageMat);
+            const noseConeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.86, 3.2, 16), fuselageMat);
             noseConeBase.rotation.x = -Math.PI / 2;
-            noseConeBase.position.set(0, -0.04, -4.9);
+            noseConeBase.position.set(0, -0.04, -4.8);
             noseGroup.add(noseConeBase);
 
             const radomeTip = new THREE.Mesh(new THREE.ConeGeometry(0.42, 2.3, 16), darkMetalMat);
             radomeTip.rotation.x = -Math.PI / 2;
-            radomeTip.position.set(0, -0.06, -7.65);
+            radomeTip.position.set(0, -0.04, -7.5);
             noseGroup.add(radomeTip);
 
             const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.74, 16, 12), canopyMat);
             canopy.scale.set(0.92, 0.85, 2.8);
-            canopy.position.set(0, 0.72, -1.6);
+            canopy.position.set(0, 0.68, -1.5);
             noseGroup.add(canopy);
 
             const canopyArch = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.05, 8, 16, Math.PI), darkMetalMat);
-            canopyArch.position.set(0, 0.56, -1.4);
+            canopyArch.position.set(0, 0.54, -1.3);
             noseGroup.add(canopyArch);
 
             jet.add(noseGroup);
@@ -1171,56 +1204,58 @@
             aileronRight.position.set(6.1, 0.3, 3.15);
             jet.add(aileronRight);
 
+            // Twin Outward-Canted F-15 Vertical Tail Fins with Attached Tip Pods
             const vTailShape = new THREE.Shape();
             vTailShape.moveTo(0, 0);
-            vTailShape.lineTo(1.6, 2.95);
+            vTailShape.lineTo(1.5, 2.95);
             vTailShape.lineTo(2.45, 2.95);
             vTailShape.lineTo(2.65, 0);
             vTailShape.closePath();
             const vTailGeo = new THREE.ExtrudeGeometry(vTailShape, { depth: 0.12, bevelEnabled: false });
             vTailGeo.rotateY(Math.PI / 2);
 
+            const vTailLeftGroup = new THREE.Group();
+            vTailLeftGroup.position.set(-1.38, 0.45, 5.1);
+            vTailLeftGroup.rotation.z = 0.11;
             const vTailLeft = new THREE.Mesh(vTailGeo, camoMat);
-            vTailLeft.position.set(-1.42, 0.48, 5.15);
-            vTailLeft.rotation.z = 0.11;
-            jet.add(vTailLeft);
-
             const vTailTipLeft = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 1.15), trimMat);
-            vTailTipLeft.position.set(-1.74, 3.42, 3.15);
-            jet.add(vTailTipLeft);
+            vTailTipLeft.position.set(0.06, 2.98, -1.95);
+            vTailLeftGroup.add(vTailLeft, vTailTipLeft);
+            jet.add(vTailLeftGroup);
 
+            const vTailRightGroup = new THREE.Group();
+            vTailRightGroup.position.set(1.26, 0.45, 5.1);
+            vTailRightGroup.rotation.z = -0.11;
             const vTailRight = new THREE.Mesh(vTailGeo, camoMat);
-            vTailRight.position.set(1.30, 0.48, 5.15);
-            vTailRight.rotation.z = -0.11;
-            jet.add(vTailRight);
-
             const vTailTipRight = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 1.15), trimMat);
-            vTailTipRight.position.set(1.74, 3.42, 3.15);
-            jet.add(vTailTipRight);
+            vTailTipRight.position.set(0.06, 2.98, -1.95);
+            vTailRightGroup.add(vTailRight, vTailTipRight);
+            jet.add(vTailRightGroup);
 
             [-1.1, 1.1].forEach((vx) => {
                 const ventral = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.65, 1.8), darkMetalMat);
-                ventral.position.set(vx, -0.72, 4.1);
+                ventral.position.set(vx, -0.68, 4.1);
                 jet.add(ventral);
             });
 
             const rudderLeft = new THREE.Mesh(new THREE.BoxGeometry(0.13, 2.35, 0.58), trimMat);
-            rudderLeft.position.set(-1.52, 1.75, 5.25);
+            rudderLeft.position.set(-1.52, 1.72, 5.15);
             rudderLeft.rotation.z = 0.11;
             jet.add(rudderLeft);
 
             const rudderRight = new THREE.Mesh(new THREE.BoxGeometry(0.13, 2.35, 0.58), trimMat);
-            rudderRight.position.set(1.52, 1.75, 5.25);
+            rudderRight.position.set(1.52, 1.72, 5.15);
             rudderRight.rotation.z = -0.11;
             jet.add(rudderRight);
 
+            // Attached F-15 Dogtooth All-Moving Horizontal Stabilators
             const elevatorGroup = new THREE.Group();
-            elevatorGroup.position.set(0, 0.06, 5.1);
-            const hStabLeft = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.13, 1.65), fuselageMat);
-            hStabLeft.position.set(-2.75, 0, 0.25);
+            elevatorGroup.position.set(0, 0.06, 4.9);
+            const hStabLeft = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.14, 1.65), fuselageMat);
+            hStabLeft.position.set(-2.35, 0, 0.2);
             hStabLeft.rotation.y = 0.22;
-            const hStabRight = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.13, 1.65), fuselageMat);
-            hStabRight.position.set(2.75, 0, 0.25);
+            const hStabRight = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.14, 1.65), fuselageMat);
+            hStabRight.position.set(2.35, 0, 0.2);
             hStabRight.rotation.y = -0.22;
             elevatorGroup.add(hStabLeft, hStabRight);
             jet.add(elevatorGroup);
@@ -1383,17 +1418,27 @@
         }
 
         function spawnBullet(originPos, forwardDir, team, ownerName = 'PLAYER') {
-            const bMesh = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.18, 0.18, 8.5, 6),
-                new THREE.MeshBasicMaterial({ color: team === 'blue' ? 0x38bdf8 : 0xf43f5e })
+            const bulletGroup = new THREE.Group();
+            const outerGlow = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.42, 0.42, 16, 8),
+                new THREE.MeshBasicMaterial({
+                    color: team === 'blue' ? 0xff1e42 : 0xff3b30,
+                    transparent: true,
+                    opacity: 0.92
+                })
             );
-            bMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), forwardDir);
-            bMesh.position.copy(originPos).addScaledVector(forwardDir, 10);
-            scene.add(bMesh);
+            const innerCore = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.18, 0.18, 15, 6),
+                new THREE.MeshBasicMaterial({ color: 0xffd6d6 })
+            );
+            bulletGroup.add(outerGlow, innerCore);
+            bulletGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), forwardDir);
+            bulletGroup.position.copy(originPos).addScaledVector(forwardDir, 11);
+            scene.add(bulletGroup);
 
             bullets.push({
-                mesh: bMesh,
-                position: bMesh.position.clone(),
+                mesh: bulletGroup,
+                position: bulletGroup.position.clone(),
                 velocity: forwardDir.clone().multiplyScalar(880),
                 team,
                 ownerName,
@@ -1889,7 +1934,7 @@
 
             if (SIM_STATE.cameraMode === 0) {
                 playerAircraft.noseGroup.scale.set(1, 1, 1);
-                playerAircraft.noseGroup.position.set(0, 0.05, -5.8);
+                playerAircraft.noseGroup.position.set(0, 0.04, -5.6);
 
                 const desiredCamOffset = new THREE.Vector3(0, 6.2, 24.5).applyQuaternion(SIM_STATE.quaternion);
                 const desiredCamPos = SIM_STATE.position.clone().add(desiredCamOffset);

@@ -1,23 +1,22 @@
-{
-"name": "AeroSim 3D — F-15 Tactical Flight Web App",
-"short_name": "AeroSim 3D",
-"description": "3D 4v4 F-15 Eagle squadron dogfight and flight simulator Progressive Web App.",
-"start_url": "./index.html",
-"scope": "./",
-"display": "standalone",
-"orientation": "any",
-"background_color": "#0b1320",
-"theme_color": "#0b1320",
-"categories": ["games", "simulation"],
-"icons": [
-{
-"src": "icon.svg",
-"sizes": "any",
-"type": "image/svg+xml",
-"purpose": "any maskable"
-}
-]
-}r('activate', (event) => {
+// AeroSim 3D Service Worker for Offline Caching & PWA Support
+const CACHE_NAME = 'aerosim-3d-v2.4';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg'
+];
+
+// Install event: pre-cache core web app shell files
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+  );
+  self.skipWaiting();
+});
+
+// Activate event: clean up outdated caches
+self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
